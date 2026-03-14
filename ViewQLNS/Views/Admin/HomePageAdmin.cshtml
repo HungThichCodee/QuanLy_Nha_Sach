@@ -1,0 +1,62 @@
+﻿﻿@{
+    Layout = "~/Views/Shared/_LayoutForAdmin.cshtml";
+}
+
+<body onLoad="initClock()">
+    <div class="container-fluid vh-100">
+        <div class="row h-100 justify-content-center align-items-center">
+            <!-- Bảng chứa thông tin và đồng hồ -->
+            <div class="col-md-12 col-lg-10 col-xl-8">
+                <div class="card border-0 p-5" style="background-color: #f4f6f9; height: 100%; display: flex; flex-direction: column; justify-content: center;">
+                    <div class="sp-globe mb-4 text-center">
+                        <!-- Bạn có thể thay thế phần này bằng logo nếu muốn -->
+                    </div>
+                    <h1 class="display-1 text-center fw-bold" style="color: #2C3E50;">Xin chào, <span class="text-primary">@* @user.Name *@</span></h1>
+                    <h2 class="text-muted text-center mb-4" style="font-size: 2rem;">Chào mừng bạn đến với giao diện quản lý</h2>
+                    <h3 class="text-center mb-4" style="font-size: 1.5rem;">Bạn có thể chọn các chức năng từ menu bên trái</h3>
+
+                    <!-- Hiển thị thời gian -->
+                    <div id="timedate" class="text-center text-info fs-3 mt-4">
+                        <div class="mb-2">
+                            <span id="mon">January</span>
+                            <span id="d">1</span>,
+                            <span id="y">2023</span>
+                        </div>
+                        <div>
+                            <span id="h">12</span>:<span id="m">00</span>:<span id="s">00</span>:<span id="mi">000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // START CLOCK SCRIPT
+        Number.prototype.pad = function (n) {
+            for (var r = this.toString(); r.length < n; r = 0 + r);
+            return r;
+        };
+
+        function updateClock() {
+            var now = new Date();
+            var milli = now.getMilliseconds(),
+                sec = now.getSeconds(),
+                min = now.getMinutes(),
+                hou = now.getHours(),
+                mo = now.getMonth(),
+                dy = now.getDate(),
+                yr = now.getFullYear();
+            var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            var tags = ["mon", "d", "y", "h", "m", "s", "mi"],
+                corr = [months[mo], dy, yr, hou.pad(2), min.pad(2), sec.pad(2), milli];
+            for (var i = 0; i < tags.length; i++)
+                document.getElementById(tags[i]).firstChild.nodeValue = corr[i];
+        }
+
+        function initClock() {
+            updateClock();
+            window.setInterval("updateClock()", 1);
+        }
+    </script>
+</body>

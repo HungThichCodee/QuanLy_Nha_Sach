@@ -1,0 +1,117 @@
+﻿
+﻿
+@model IEnumerable<DoAnCoSo_QuanLyNhaSach.ViewModels.ThongKe.ThongKeMSSanPhamTheoSoLuong>
+
+@{
+    ViewData["Title"] = "ThongKeSP";
+    Layout = "~/Views/Shared/_LayoutForAdmin.cshtml";
+}
+
+<h2>Thống kê sản phẩm Bán Chạy</h2>
+
+<form method="get" asp-controller="ThongKe" asp-action="ThongKeSPTheoThang">
+    <label for="ngayInput">Ngày:</label>
+    <input type="date" id="ngayInput" name="ngay">
+    <label for="thangInput">Tháng:</label>
+    <input type="number" id="thangInput" name="thang" min="1" max="12" placeholder="1-12">
+    <label for="namInput">Năm:</label>
+    <input type="number" id="namInput" name="nam" min="1900" max="2100" placeholder="YYYY">
+    <button type="submit">Thống Kê</button>
+</form>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div>
+    <canvas id="columnChart"  style="width:50%;height:50%"></canvas>
+</div>
+<div>
+    <div id="columnChart1"  style="width:50%;height:50%"></div>
+</div>
+
+<script>
+    let labelsBar = [];
+    let dataBar = [];
+
+    @foreach (var result in Model)
+    {
+        <text>labelsBar.push(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(result.TenSP + "-" + result.DoanhThu + " VND ")));</text>
+        <text>dataBar.push(@result.SoLuong);</text>
+    }
+
+    var ctx = document.getElementById('columnChart').getContext('2d');
+    var columnChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labelsBar,
+            datasets: [{
+                label: 'Số lượng',
+                data: dataBar,
+                backgroundColor: ' #0d6efd',
+                borderColor: 'rgba(75, 192, 192, 1)',
+                borderWidth: 0.5
+            }]
+        },
+        options: {
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Tên Sản Phẩm -Doanh Thu'
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Số lượng'
+                    },
+                    ticks: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        }
+    });
+</script>
+<script>
+    let labelsPie = [];
+    let dataPie = [];
+
+    @foreach (var result in Model)
+    {
+        <text>labelsPie.push(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(result.TenSP + "-" + result.DoanhThu + " VND ")));</text>
+        <text>dataPie.push(@result.SoLuong);</text>
+    }
+
+    var ctx = document.getElementById('columnChart1').getContext('2d');
+    var columnChart = new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: labelsPie,
+            datasets: [{
+                label: 'Số lượng',
+                data: dataPie,
+                backgroundColor: ' #0d6efd',
+                borderColor: 'rgba(75, 192, 192, 1)',
+                borderWidth: 0.5
+            }]
+        },
+        options: {
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Tên Sản Phẩm -Doanh Thu'
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Số lượng'
+                    },
+                    ticks: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        }
+    });
+</script>

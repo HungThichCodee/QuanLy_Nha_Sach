@@ -1,0 +1,144 @@
+﻿@model DoAnCoSo_QuanLyNhaSach.ViewModels.Account.KhachHangViewModel
+
+@{
+    ViewData["Title"] = "Register";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .auth-form-container {
+        max-width: 400px;
+        margin: 4rem auto;
+        padding: 2rem 2.5rem;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+        .auth-form-container h3 {
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 1.8rem;
+            text-align: center;
+            color: #222;
+        }
+
+        .auth-form-container label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .auth-form-container input[type="text"],
+        .auth-form-container input[type="email"],
+        .auth-form-container input[type="password"] {
+            width: 100%;
+            padding: 0.85rem 1.2rem;
+            border-radius: 30px;
+            border: 1.8px solid #ddd;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            margin-bottom: 1.25rem;
+            box-sizing: border-box;
+        }
+
+            .auth-form-container input[type="text"]:focus,
+            .auth-form-container input[type="email"]:focus,
+            .auth-form-container input[type="password"]:focus {
+                border-color: #007a77;
+                outline: none;
+            }
+
+        .auth-form-container button {
+            width: 100%;
+            background-color: #007a77;
+            color: white;
+            padding: 0.85rem 0;
+            border: none;
+            border-radius: 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+            .auth-form-container button:hover {
+                background-color: #005f5c;
+            }
+
+        .auth-form-container .text-center {
+            margin-top: 1.4rem;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+            .auth-form-container .text-center a {
+                color: #007a77;
+                font-weight: 600;
+                text-decoration: none;
+            }
+
+                .auth-form-container .text-center a:hover {
+                    text-decoration: underline;
+                }
+
+    .text-danger {
+        font-size: 0.85rem;
+        margin-top: -1rem;
+        margin-bottom: 1rem;
+        color: #d9534f;
+    }
+</style>
+
+<div class="auth-form-container">
+    <h3>Đăng ký</h3>
+
+    @if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+    {
+        <div class="alert alert-danger" role="alert">
+            @ViewBag.ErrorMessage
+        </div>
+    }
+
+    <form asp-action="Register" id="registerForm">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <label asp-for="Email">Email</label>
+        <input asp-for="Email" type="email" placeholder="Nhập email" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+
+        <label asp-for="Name">Tên</label>
+        <input asp-for="Name" type="text" placeholder="Nhập tên" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+
+        <label asp-for="SDT">Số điện thoại</label>
+        <input asp-for="SDT" type="text" placeholder="Nhập số điện thoại" />
+        <span asp-validation-for="SDT" class="text-danger"></span>
+
+        <label asp-for="Password">Mật khẩu</label>
+        <input asp-for="Password" type="password" placeholder="Nhập mật khẩu" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+
+        <label asp-for="ConfirmPassword">Nhập lại mật khẩu</label>
+        <input asp-for="ConfirmPassword" type="password" placeholder="Nhập lại mật khẩu" />
+        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+
+        <input type="hidden" asp-for="DiemTich" value="0" />
+        <input type="hidden" asp-for="TrangThai" value="1" />
+
+        <button type="submit">Đăng ký</button>
+    </form>
+
+    <div class="text-center">
+        Bạn đã có tài khoản? <a asp-action="Login">Đăng nhập ngay</a>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

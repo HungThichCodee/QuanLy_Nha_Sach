@@ -1,0 +1,714 @@
+﻿@using DoAnCoSo_QuanLyNhaSach.ViewModels.SanPham;
+@using DoAnCoSo_QuanLyNhaSach.Models;
+@{
+    ViewData["Title"] = "Cửa hàng";
+    var listLoaiSP = ViewData["listLoaiSP"] as List<LoaiSP>;
+    var listTacGia = ViewData["listTacGia"] as List<TacGia>;
+    Layout = "_Layout";
+}
+
+<style>
+    /* Các kiểu dáng hiện có giữ nguyên */
+    body {
+        font-family: 'Nunito Sans', sans-serif;
+        color: #333;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb-option {
+        padding: 1rem 0;
+        background-color: #f8f9fa;
+    }
+
+    .breadcrumb__text h4 {
+        font-weight: 700;
+        font-size: 24px;
+        color: #333;
+    }
+
+    .breadcrumb__links a {
+        color: #444;
+        font-weight: 600;
+        transition: color 0.3s ease;
+    }
+
+        .breadcrumb__links a:hover {
+            color: #f7941d;
+            text-decoration: none;
+        }
+
+    .breadcrumb__links span {
+        color: #777;
+    }
+
+    /* Sidebar Search */
+    .shop__sidebar__search input {
+        font-family: 'Nunito Sans', sans-serif;
+        font-size: 16px;
+        border: 1px solid #ddd;
+        border-radius: 25px;
+        padding: 0.45rem 1.3rem;
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        width: 100%;
+    }
+
+        .shop__sidebar__search input:focus {
+            border-color: #f7941d;
+            box-shadow: 0 0 8px rgba(247, 148, 29, 0.4);
+            outline: none;
+        }
+
+    /* Sidebar Accordion */
+    .shop__sidebar__accordion .card {
+        border: none;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 1rem;
+    }
+
+    .shop__sidebar__accordion .card-heading a {
+        font-weight: 600;
+        color: #333;
+        display: block;
+        padding: 0.75rem 1rem;
+        transition: color 0.3s ease;
+    }
+
+        .shop__sidebar__accordion .card-heading a:hover {
+            color: #f7941d;
+        }
+
+    /* Filter Styles */
+    #filter-price li, #LoaiSpFilter label span, #TacGiaFilter label span {
+        font-family: 'Nunito Sans', sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        border: 1px solid #e5e5e5;
+        padding: 6px 15px;
+        margin-bottom: 10px;
+        margin-right: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, color 0.3s ease;
+        display: inline-block;
+        border-radius: 4px;
+    }
+
+        #filter-price li:hover, #LoaiSpFilter label span:hover, #TacGiaFilter label span:hover {
+            background-color: #f7941d;
+            color: #fff;
+        }
+
+    #filter-price input[type="checkbox"], #LoaiSpFilter input[type="radio"], #TacGiaFilter input[type="radio"] {
+        display: none;
+    }
+
+        #filter-price input[type="checkbox"]:checked + span,
+        #LoaiSpFilter input[type="radio"]:checked + span,
+        #TacGiaFilter input[type="radio"]:checked + span {
+            background-color: #f7941d;
+            color: #fff;
+        }
+
+    /* Product Item */
+    .product__item {
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+
+        .product__item:hover {
+            transform: translateY(-5px);
+        }
+
+    .product__item__pic {
+        position: relative;
+        height: 300px;
+        overflow: hidden;
+    }
+
+        .product__item__pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px 10px 0 0;
+            transition: transform 0.3s ease;
+        }
+
+            .product__item__pic img:hover {
+                transform: scale(1.05);
+            }
+
+        .product__item__pic .label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: #f44336;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+    .product__item__text {
+        padding: 15px;
+        text-align: center;
+    }
+
+        .product__item__text h6 {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .product__item__text .add-cart {
+            display: inline-block;
+            padding: 8px 20px;
+            background-color: #ff5722;
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+            .product__item__text .add-cart:hover {
+                background-color: #e64a19;
+            }
+
+        .product__item__text .stars-outer {
+            margin: 10px 0;
+        }
+
+        .product__item__text h5 {
+            color: #f44336;
+            font-weight: 700;
+            margin: 5px 0;
+            font-size: 18px;
+        }
+
+        .product__item__text del {
+            color: #777;
+            margin-left: 5px;
+            font-size: 14px;
+        }
+
+    /* Star Rating */
+    .stars-outer {
+        position: relative;
+        display: inline-block;
+    }
+
+    .stars-inner {
+        position: absolute;
+        top: 0;
+        left: 0;
+        white-space: nowrap;
+        overflow: hidden;
+    }
+
+    .stars-outer::before {
+        content: "\f005 \f005 \f005 \f005 \f005";
+        font-family: 'Font Awesome 5 Free';
+        font-weight: 900;
+        font-size: 14px;
+        color: #ccc;
+    }
+
+    .stars-inner::before {
+        content: "\f005 \f005 \f005 \f005 \f005";
+        font-family: 'Font Awesome 5 Free';
+        font-weight: 900;
+        color: #ffca28;
+        font-size: 14px;
+    }
+
+    /* Responsive */
+    @@media (max-width: 991.98px) {
+        .shop__sidebar {
+            margin-bottom: 2rem;
+        }
+
+        .product__item__pic img {
+            width: 100% !important;
+            height: auto !important;
+        }
+
+        .shop__sidebar__search input {
+            font-size: 14px;
+        }
+    }
+
+    /* No products message */
+    .no-products {
+        text-align: center;
+        font-size: 18px;
+        color: #777;
+        margin-top: 20px;
+    }
+
+    /* Thêm kiểu dáng cho nút quét QR */
+    .qr-scan-btn {
+        background-color: #f7941d;
+        border: none;
+        border-radius: 20px;
+        padding: 8px 15px;
+        font-weight: 600;
+        color: #fff;
+        transition: background-color 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+        .qr-scan-btn:hover {
+            background-color: #e67e22;
+        }
+
+        .qr-scan-btn i {
+            font-size: 18px;
+        }
+
+    /* Kiểu dáng cho modal QR */
+    #scanqrcode .modal-content {
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    #scanqrcode .modal-body {
+        padding: 20px;
+        text-align: center;
+    }
+
+    #qr-reader {
+        width: 100% !important;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    #qr-result {
+        font-size: 16px;
+        color: #333;
+        margin-bottom: 15px;
+    }
+</style>
+
+<!-- Breadcrumb Section Begin -->
+<section class="breadcrumb-option">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb__text">
+                    <h4>Cửa hàng</h4>
+                    <div class="breadcrumb__links">
+                        <a asp-controller="TrangChu" asp-action="Index">Trang chủ</a>
+                        <span>Cửa hàng</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Breadcrumb Section End -->
+<!-- Shop Section Begin -->
+<section class="shop spad py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3 col-md-12">
+                <div class="shop__sidebar">
+                    <div class="shop__sidebar__search mb-4">
+                        <form id="search-filter">
+                            <input type="text" class="form-control" oninput="LocSort()" placeholder="Tìm tác phẩm..." autocomplete="off" name="ten" id="search">
+                        </form>
+                        <!-- Thêm nút quét QR ngay dưới thanh tìm kiếm -->
+                        <div class="d-flex align-content-center mt-3">
+                            <button type="button" onclick="scanQRCode()" class="qr-scan-btn" title="Quét mã vạch">
+                                <i class="bx bx-barcode-reader"></i> Quét mã QR
+                            </button>
+                        </div>
+                    </div>
+                    <div class="shop__sidebar__accordion">
+                        <div class="accordion" id="accordionExample">
+                            <!-- Danh mục -->
+                            <div class="card">
+                                <div class="card-heading">
+                                    <a data-bs-toggle="collapse" data-bs-target="#collapseOne">Danh mục</a>
+                                </div>
+                                <div id="collapseOne" class="collapse show" data-bs-parent="#accordionExample">
+                                    <div class="card-body">
+                                        @if (listLoaiSP != null)
+                                        {
+                                            @foreach (var item in listLoaiSP.Where(p => p.IDLoaiSPCha == null))
+                                            {
+                                                <div class="card border-0">
+                                                    <div class="card-heading">
+                                                        <a data-bs-toggle="collapse" data-bs-target="#collapse_@item.ID">@item.Ten</a>
+                                                    </div>
+                                                    <div id="collapse_@item.ID" class="collapse">
+                                                        <div class="card-body">
+                                                            <div id="LoaiSpFilter" onchange="LocSort()">
+                                                                @foreach (var x in listLoaiSP.Where(p => p.IDLoaiSPCha == item.ID))
+                                                                {
+                                                                    <label>
+                                                                        <input type="radio" name="loaiSP" value="@x.Ten">
+                                                                        <span>@x.Ten</span>
+                                                                    </label>
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Lọc giá -->
+                            <div class="card">
+                                <div class="card-heading">
+                                    <a data-bs-toggle="collapse" data-bs-target="#collapseThree">Lọc giá</a>
+                                </div>
+                                <div id="collapseThree" class="collapse show" data-bs-parent="#accordionExample">
+                                    <div class="card-body">
+                                        <ul id="filter-price" onchange="LocSort()">
+                                            <li>
+                                                <input type="checkbox" id="price-1" value="1">
+                                                <span onclick="this.previousElementSibling.checked = !this.previousElementSibling.checked; LocSort();">Dưới 100.000 VNĐ</span>
+                                            </li>
+                                            <li>
+                                                <input type="checkbox" id="price-2" value="2">
+                                                <span onclick="this.previousElementSibling.checked = !this.previousElementSibling.checked; LocSort();">100.000 - 200.000 VNĐ</span>
+                                            </li>
+                                            <li>
+                                                <input type="checkbox" id="price-3" value="3">
+                                                <span onclick="this.previousElementSibling.checked = !this.previousElementSibling.checked; LocSort();">200.000 - 300.000 VNĐ</span>
+                                            </li>
+                                            <li>
+                                                <input type="checkbox" id="price-4" value="4">
+                                                <span onclick="this.previousElementSibling.checked = !this.previousElementSibling.checked; LocSort();">300.000 - 400.000 VNĐ</span>
+                                            </li>
+                                            <li>
+                                                <input type="checkbox" id="price-5" value="5">
+                                                <span onclick="this.previousElementSibling.checked = !this.previousElementSibling.checked; LocSort();">400.000 - 500.000 VNĐ</span>
+                                            </li>
+                                            <li>
+                                                <input type="checkbox" id="price-6" value="6">
+                                                <span onclick="this.previousElementSibling.checked = !this.previousElementSibling.checked; LocSort();">Trên 500.000 VNĐ</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Lọc tác giả -->
+                            <div class="card">
+                                <div class="card-heading">
+                                    <a data-bs-toggle="collapse" data-bs-target="#collapseFour">Tác giả</a>
+                                </div>
+                                <div id="collapseFour" class="collapse show" data-bs-parent="#accordionExample">
+                                    <div class="card-body">
+                                        <div id="TacGiaFilter" onchange="LocSort()">
+                                            @if (listTacGia != null)
+                                            {
+                                                @foreach (var tacGia in listTacGia)
+                                                {
+                                                    <label>
+                                                        <input type="radio" name="tacGia" value="@tacGia.ID">
+                                                        <span>@tacGia.Ten</span>
+                                                    </label>
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product List -->
+            <div class="col-lg-9 col-md-12">
+                <div class="shop__product__option mb-4">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <!-- Có thể thêm thông tin số lượng sản phẩm nếu cần -->
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <div class="shop__product__option__right d-flex align-items-center justify-content-end">
+                                <p class="me-2 mb-0">Sắp xếp theo:</p>
+                                <select id="Sort-product" class="form-select" onchange="LocSort()">
+                                    <option value="1">Sản phẩm nổi bật</option>
+                                    <option value="2">Giá: Tăng dần</option>
+                                    <option value="3">Giá: Giảm dần</option>
+                                    <option value="4">Tên: A-Z</option>
+                                    <option value="5">Tên: Z-A</option>
+                                    <option value="6">Cũ nhất</option>
+                                    <option value="7">Mới nhất</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" id="filtered-products">
+                    <!-- Sản phẩm sẽ được thêm động bằng JavaScript -->
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 d-flex justify-content-center mt-4">
+                        <ul id="pagination-demo" class="pagination"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Shop Section End -->
+<!-- Modal QR Code -->
+<div class="modal border-0 rounded-0" id="scanqrcode" tabindex="-1">
+    <div class="modal-dialog" id="modalscanqrcode">
+        <div class="modal-content" id="modalscanqrcode-content">
+            <div class="modal-body" id="scanqrcodebody">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/js/jquery-3.3.1.min.js"></script>
+<script src="/js/jquery.twbsPagination.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<script type="text/javascript">
+    var pageIndex = 1;
+    var pagesize = 12;
+
+    $(document).ready(function () {
+        loadsp();
+    });
+
+    const starsTotal = 5;
+
+    function getRatings(id, ratings) {
+        const starPercentage = (ratings / starsTotal) * 100;
+        const starPercentageRounded = `${Math.round(starPercentage / 10) * 10}%`;
+        $(`.${id} .stars-inner`).css('width', starPercentageRounded);
+    }
+
+    function loadsp() {
+        var PriceRange = Filter();
+        var searchfilter = Search();
+        var idloaiSp = filterLoaiSP();
+        var tacGia = filterTacGia();
+        var request = {
+            page: pageIndex,
+            pageSize: pagesize,
+            priceRange: PriceRange,
+            search: searchfilter,
+            loaiSP: idloaiSp,
+            tacGia: tacGia,
+            mauSac: [],
+            kichCo: [],
+            chatLieu: [],
+            sortSP: Sort()
+        };
+
+        console.log('Request:', request);
+
+        $.ajax({
+            url: "/Home/ShowProduct",
+            type: "POST",
+            data: request,
+            success: function (response) {
+                $("#filtered-products").empty();
+                console.log('Response:', response);
+                if (response.data && response.data.length > 0) {
+                    $.each(response.data, function (i, item) {
+                        const id = item.id.substring(0, 8);
+                        let discountLabel = '';
+                        if (item.soLuong <= 0) {
+                            discountLabel = '<span class="label">Hết hàng</span>';
+                        } else if (item.trangThaiKM == 0) {
+                            discountLabel = `<span class="label">-${Intl.NumberFormat().format(item.giaTriKM)} VNĐ</span>`;
+                        } else if (item.trangThaiKM == 1) {
+                            discountLabel = `<span class="label">-${item.giaTriKM}%</span>`;
+                        }
+                        let originalPrice = item.trangThaiKM != null ? `<del>${Intl.NumberFormat().format(item.giaGoc)} VNĐ</del>` : '';
+                        let productHtml = `
+                            <div class="col-lg-4 col-md-6 col-sm-6 mb-4">
+                                <div class="product__item ${id}">
+                                    <div class="product__item__pic">
+                                        ${discountLabel ? discountLabel : ''}
+                                        <a href="/Home/ProductDetail?idSanPham=${item.id}">
+                                            <img src="/img/product/${item.image}" alt="${item.ten}">
+                                        </a>
+                                    </div>
+                                    <div class="product__item__text">
+                                        <h6>${item.ten}</h6>
+                                        <a onclick="${item.soLuong > 0 ? `addCart('${item.idChiTietSanPham}')` : `addCartSoLuongBangKhong()`}" class="add-cart">+ Thêm vào giỏ hàng</a>
+                                        <div class="stars-outer">
+                                            <div class="stars-inner" style="width:${(item.soSao / 5) * 100}%"></div>
+                                        </div>
+                                        <h5>${Intl.NumberFormat().format(item.giaBan)} VNĐ ${originalPrice}</h5>
+                                    </div>
+                                </div>
+                            </div>`;
+                        $("#filtered-products").append(productHtml);
+                        getRatings(id, item.soSao);
+                    });
+                } else {
+                    $("#filtered-products").append('<div class="col-lg-12 no-products">Không tìm thấy sản phẩm nào phù hợp.</div>');
+                }
+
+                if (response.total > 0) {
+                    pagingsp(response.total, function () {
+                        loadsp();
+                    });
+                } else {
+                    $("#pagination-demo").empty();
+                }
+            },
+            error: function (err) {
+                console.log('Error:', err);
+                $("#filtered-products").empty();
+                $("#filtered-products").append('<div class="col-lg-12 no-products">Có lỗi xảy ra khi tải sản phẩm. Vui lòng thử lại sau.</div>');
+                $("#pagination-demo").empty();
+                toastr.error('Lỗi khi tải sản phẩm', 'Error Alert', { timeOut: 300 });
+            }
+        });
+    }
+
+    function pagingsp(totalRow, callback) {
+        var totalPages = Math.ceil(totalRow / pagesize) || 1;
+        if (pageIndex > totalPages) {
+            pageIndex = 1;
+        }
+
+        $("#pagination-demo").twbsPagination({
+            totalPages: totalPages,
+            visiblePages: 7,
+            startPage: pageIndex,
+            first: 'Đầu',
+            last: 'Cuối',
+            prev: 'Trước',
+            next: 'Tiếp',
+            onPageClick: function (event, page) {
+                pageIndex = page;
+                setTimeout(callback, 200);
+            }
+        });
+    }
+
+    function addCartSoLuongBangKhong() {
+        toastr.error('Sản phẩm đã hết hàng', 'Error Alert', { timeOut: 300 });
+    }
+
+    function addCart(idBT) {
+        $.ajax({
+            async: true,
+            type: 'POST',
+            dataType: "json",
+            data: { id: idBT },
+            url: '/Cart/AddToCart',
+            success: function (response) {
+                if (response.success == true) {
+                    toastr.success(response.message, 'Success Alert', { timeOut: 300 });
+                } else {
+                    toastr.error(response.message, 'Error Alert', { timeOut: 300 });
+                }
+            },
+            error: function (response) {
+                console.log(response);
+                toastr.error(response.message, 'Error Alert', { timeOut: 300 });
+            }
+        });
+        $.ajax({
+            async: true,
+            type: 'POST',
+            dataType: "json",
+            data: { sl: 1 },
+            url: '/Home/TongSoLuong',
+            success: function (response) {
+                if (response.success == true) {
+                    $('#tongsoluong').text(response.sl);
+                }
+            },
+            error: function (response) {
+                console.log(response);
+            }
+        });
+    }
+
+    function Sort() {
+        var sort = document.getElementById("Sort-product");
+        var valuesort = sort.value;
+        console.log('Sort:', valuesort);
+        return valuesort;
+    }
+
+    function LocSort() {
+        $("#pagination-demo").twbsPagination('destroy');
+        pageIndex = 1;
+        loadsp();
+    }
+
+    function filterLoaiSP() {
+        var checkboxes = $('#LoaiSpFilter input[type="radio"]:checked');
+        var value = [];
+        checkboxes.each(function () {
+            value.push($(this).val());
+        });
+        console.log('LoaiSP:', value);
+        return value;
+    }
+
+    function filterTacGia() {
+        var checkboxes = $('#TacGiaFilter input[type="radio"]:checked');
+        var value = [];
+        checkboxes.each(function () {
+            value.push($(this).val());
+        });
+        console.log('TacGia:', value);
+        return value;
+    }
+
+    function Filter() {
+        var checkboxes = $('#filter-price input[type="checkbox"]:checked');
+        var value = [];
+        checkboxes.each(function () {
+            value.push($(this).val());
+        });
+        console.log('PriceRange:', value);
+        return value;
+    }
+
+    function Search() {
+        var name = $('#search').val().trim();
+        console.log('Search:', name);
+        return name;
+    }
+
+    document.querySelectorAll('input[type=radio][name=loaiSP], input[type=radio][name=tacGia]').forEach((elem) => {
+        elem.addEventListener('click', allowUncheck);
+        elem.previous = elem.checked;
+    });
+
+    function allowUncheck(e) {
+        if (this.previous) {
+            this.checked = false;
+            $("#pagination-demo").twbsPagination('destroy');
+            pageIndex = 1;
+            loadsp();
+        }
+        document.querySelectorAll(`input[type=radio][name=${this.name}]`).forEach((elem) => {
+            elem.previous = elem.checked;
+        });
+    }
+
+    function scanQRCode() {
+        $("#scanqrcodebody").load("/Home/ScanQRCode");
+        $("#scanqrcode").modal("show");
+    }
+</script>

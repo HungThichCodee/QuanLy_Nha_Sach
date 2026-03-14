@@ -1,0 +1,697 @@
+﻿@using DoAnCoSo_QuanLyNhaSach.ViewModels;
+@using X.PagedList.Mvc.Core;
+@using X.PagedList;
+@model DoAnCoSo_QuanLyNhaSach.ViewModels.SanPham.ChiTietSanPhamViewModelHome
+@{
+    Layout = "_Layout";
+    var ListDanhGia = ViewData["ListDanhGia"] as PagedList<DanhGiaViewModel>;
+}
+<link href="~/css/productdetail.css" rel="stylesheet" type="text/css" />
+<style>
+    body {
+        font-family: 'Nunito Sans', sans-serif;
+        color: #333;
+    }
+
+    .card {
+        border: none;
+        border-radius: 10px;
+    }
+
+    .main_image img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .thumbnail_images ul {
+        padding: 0;
+        margin: 0;
+        gap: 10px;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+    }
+
+        .thumbnail_images ul::-webkit-scrollbar {
+            display: none;
+        }
+
+    .thumbnail_images li img {
+        border: 2px solid #ddd;
+        transition: border-color 0.3s ease;
+    }
+
+        .thumbnail_images li img:hover {
+            border-color: #ff9800;
+        }
+
+    .slide-button {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 30px;
+        height: 30px;
+        background: #ff9800;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 10;
+    }
+
+        .slide-button:hover {
+            background: #e68a00;
+        }
+
+    #prev-slide {
+        left: 0;
+    }
+
+    #next-slide {
+        right: 0;
+    }
+
+    .right-side h4 {
+        font-size: 24px;
+        color: #333;
+    }
+
+    .right-side .text-muted {
+        font-size: 14px;
+    }
+
+    .right-side .fw-bold.text-danger {
+        font-size: 24px;
+    }
+
+    .right-side del {
+        font-size: 16px;
+        color: #9e9e9e;
+    }
+
+    .right-side .badge {
+        font-size: 12px;
+        padding: 4px 8px;
+    }
+
+    .pro-qty-2 {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+        .pro-qty-2 button {
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border: none;
+        }
+
+        .pro-qty-2 input {
+            width: 60px;
+            text-align: center;
+            outline: none;
+        }
+
+    .buttons .btn {
+        font-size: 14px;
+        font-weight: 600;
+        padding: 10px 20px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .btn-outline-dark {
+        border-color: #333;
+        color: #333;
+    }
+
+        .btn-outline-dark:hover {
+            background: #333;
+            color: #fff;
+        }
+
+    .btn-warning {
+        background-color: #ff9800;
+        border-color: #ff9800;
+        color: #fff;
+    }
+
+        .btn-warning:hover {
+            background-color: #e68a00;
+            border-color: #e68a00;
+        }
+
+    .bg-light {
+        padding: 20px 0;
+    }
+
+    .border-rounded-2 {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 20px;
+        background: #fff;
+    }
+
+    .tab-content h3, .card-body h3 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .stars-outer {
+        display: inline-block;
+        position: relative;
+        font-size: 18px;
+        margin-right: 10px;
+    }
+
+    .stars-inner {
+        position: absolute;
+        top: 0;
+        left: 0;
+        white-space: nowrap;
+        overflow: hidden;
+    }
+
+        .stars-outer::before,
+        .stars-inner::before {
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            content: "\f005 \f005 \f005 \f005 \f005";
+        }
+
+    .stars-outer::before {
+        color: #ccc;
+    }
+
+    .stars-inner::before {
+        color: #ff9800;
+    }
+
+    .d-flex.mb-3 {
+        align-items: center;
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+    }
+
+        .d-flex.mb-3:last-child {
+            border-bottom: none;
+        }
+
+        .d-flex.mb-3 img {
+            width: 60px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-right: 10px;
+        }
+
+    .info a {
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+    }
+
+    .info strong {
+        font-size: 14px;
+        color: #ff9800;
+    }
+
+    @@media (max-width: 768px) {
+        .col-md-5, .col-md-7 {
+            padding: 15px;
+        }
+
+        .main_image img {
+            max-width: 100%;
+        }
+
+        .thumbnail_images li img {
+            width: 60px;
+            height: 80px;
+        }
+
+        .right-side h4 {
+            font-size: 20px;
+        }
+
+        .right-side .fw-bold.text-danger {
+            font-size: 20px;
+        }
+
+        .buttons .btn {
+            font-size: 12px;
+            padding: 8px 15px;
+        }
+    }
+
+    .row.gx-4 {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .col-lg-8, .col-lg-4 {
+        display: flex;
+        flex-direction: column;
+    }
+
+    @@media (max-width: 768px) {
+        .col-lg-8, .col-lg-4 {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+
+        .row.gx-4 {
+            flex-direction: column;
+        }
+    }
+
+    .col-lg-4 .card {
+        height: 100%;
+    }
+
+    .col-lg-8 .border-rounded-2 {
+        margin-bottom: 20px;
+    }
+</style>
+<div class="container mt-5 mb-5">
+    <div class="card py-4 shadow-sm">
+        <div class="row g-0">
+            <div class="col-md-5 border-end p-3">
+                <div class="d-flex flex-column justify-content-center">
+                    <div class="main_image">
+                        <img src="" id="main_product_image" class="img-fluid rounded" width="350">
+                    </div>
+                    <div class="thumbnail_images mt-3">
+                        <ul id="thumbnail" class="d-flex justify-content-center list-unstyled">
+                            <button id="prev-slide" class="slide-button" style="left: 10px">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-left" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z" />
+                                </svg>
+                            </button>
+                            @foreach (var x in Model.Anhs)
+                            {
+                                <li class="mx-2"><img class="image-list rounded border" onclick="changeImage(this)" src="~/img/product/@x.DuongDan" style="width:70px;height:100px"></li>
+                            }
+                            <button id="next-slide" class="slide-button" style="right: 10px">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-right" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+                                </svg>
+                            </button>
+                        </ul>
+                    </div>
+                </div>
+                <div class="text-center mt-3">
+                    <small class="text-muted">Sản phẩm đã bao gồm cả thuế VAT</small>
+                </div>
+            </div>
+            <div class="col-md-7 p-3">
+                <div class="right-side">
+                    <h4 class="text-uppercase fw-bold mb-3">@Model.Ten</h4>
+                    <div class="mb-2">
+                        <span class="text-muted">Mã sản phẩm: <strong id="maSP">@Model.ChiTietSanPhams.First(x => x.TrangThai == 1).MaCTSP</strong></span>
+                    </div>
+                    <div class="mb-2">
+                        <span class="text-muted">Tình trạng: <strong id="trangthai"></strong></span>
+                    </div>
+                    <div class="d-flex align-items-center mb-3" id="price-container">
+                        <!-- Giá sẽ được cập nhật bởi JavaScript -->
+                    </div>
+                    <div class="mb-3">
+                        <span class="fw-bold">Số lượng</span>
+                        <div class="pro-qty-2">
+                            <button class="btn btn-outline-secondary" onclick="decreaseQuantity()">-</button>
+                            <input id="sl" type="number" value="1" min="1" style="width: 60px; border: none; text-align: center;" readonly>
+                            <button class="btn btn-outline-secondary" onclick="increaseQuantity()">+</button>
+                        </div>
+                    </div>
+                    <div class="buttons d-flex gap-2">
+                        <button onclick="buyNow()" class="btn btn-outline-dark w-50">MUA NGAY</button>
+                        <button onclick="addCart()" class="btn btn-warning text-white w-50">THÊM VÀO GIỎ HÀNG</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="bg-light border-top py-4">
+    <div class="container">
+        <div class="row gx-4">
+            <div class="col-lg-8 mb-4">
+                <div class="border rounded-2 px-3 py-2 bg-white">
+                    <h3>MÔ TẢ SẢN PHẨM</h3>
+                    <div class="tab-content" id="ex1-content">
+                        <div class="tab-pane fade show active" id="ex1-pills-1" role="tabpanel" aria-labelledby="ex1-tab-1">
+                            <div>
+                                @Html.Raw(Model.MoTa)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="border rounded-2 px-3 py-2 bg-white" style="margin-top:24px">
+                    <h3>ĐÁNH GIÁ SẢN PHẨM</h3>
+                    <div class="container" style="border-top:1px solid;">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-sm-6 text-center">
+                                        <h3 class="text-warning mt-4 mb-4">
+                                            @if (Model.SoSao.ToString() == "NaN")
+                                            {
+                                                <b><span id="average_rating">0</span> / 5</b>
+                                            }
+                                            else
+                                            {
+                                                <b><span id="average_rating">@Math.Round(Model.SoSao, 1)</span> / 5</b>
+                                            }
+                                        </h3>
+                                        <div class="mb-3">
+                                            <div id="Sao">
+                                                <div class="stars-outer">
+                                                    <div class="stars-inner"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 text-center" style="display: flex; align-items: center; justify-content: center;">
+                                        <h3><span id="total_review">@Model.SoDanhGia</span> Đánh giá</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="danhgia"></div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="mx-2" id="pagingsp">
+                                <ul id="pagination-demo" class="pagination-sm"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-4">
+                <div class="px-0 border rounded-2 shadow-0">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">SẢN PHẨM TƯƠNG TỰ</h5>
+                            @{
+                                foreach (var item in Model.LSTSPTuongTu)
+                                {
+                                    <div class="d-flex mb-3">
+                                        <a asp-action="ProductDetail" asp-route-idSanPham="@item.IDSP" class="me-3">
+                                            <img src="~/img/product/@item.DuongDanSPTT" style="min-width: 96px; height: 96px;" class="img-md img-thumbnail" />
+                                        </a>
+                                        <div class="info">
+                                            <a href="#" class="nav-link mb-1">
+                                                @item.TenSP <br />
+                                            </a>
+                                            <strong style="padding-left: 16px;" class="text-dark"> @item.GiaSPTT.ToString("n0") VNĐ</strong>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="~/js/jquery-3.3.1.min.js"></script>
+<script>
+    var anhs = @Html.Raw(Json.Serialize(Model.Anhs));
+    var chiTietSanPhams = @Html.Raw(Json.Serialize(Model.ChiTietSanPhams));
+
+    $(document).ready(function () {
+        var chiTietSanPham = chiTietSanPhams.find(x => x.trangThai == 1);
+        // Gán ảnh mặc định là ảnh đầu tiên trong danh sách
+        if (anhs.length > 0) {
+            var anhMacDinh = anhs[0].duongDan;
+            document.getElementById("main_product_image").src = "/img/product/" + anhMacDinh;
+        } else {
+            document.getElementById("main_product_image").src = ""; // hoặc ảnh mặc định khác
+        }
+
+        if (chiTietSanPham.soLuong > 0) {
+            document.getElementById("trangthai").innerHTML = "Còn hàng";
+        } else {
+            document.getElementById("trangthai").innerHTML = "Hết hàng";
+        }
+        if (anhs.length <= 5) {
+            document.getElementById("next-slide").style.display = "none";
+            document.getElementById("prev-slide").style.display = "none";
+        }
+        document.getElementById("maSP").innerHTML = chiTietSanPham.maCTSP;
+
+        // Cập nhật giá theo logic cũ
+        var priceContainer = document.getElementById("price-container");
+        if (chiTietSanPham.giaTriKM != null) {
+            var giaBan = Intl.NumberFormat().format(chiTietSanPham.giaBan) + " VNĐ";
+            var giaGoc = Intl.NumberFormat().format(chiTietSanPham.giaGoc) + " VNĐ";
+            var giamGia = chiTietSanPham.trangThaiKM == 0
+                ? "-" + Intl.NumberFormat().format(chiTietSanPham.giaTriKM) + " VNĐ"
+                : "-" + chiTietSanPham.giaTriKM + "%";
+            priceContainer.innerHTML = `
+                <span class="fw-bold text-danger h5 mb-0" id="giaCTSP">${giaBan}</span>
+                <del class="text-muted ms-2" id="giaGoc">${giaGoc}</del>
+                <span class="badge bg-danger ms-2" id="giaTKM">${giamGia}</span>
+            `;
+        } else {
+            priceContainer.innerHTML = `
+                <span class="fw-bold text-danger h5 mb-0" id="giaCTSP">${Intl.NumberFormat().format(chiTietSanPham.giaBan)} VNĐ</span>
+            `;
+        }
+
+        // Hiển thị danh sách hình ảnh nhỏ (thumbnail)
+        var thumbnailList = $("#thumbnail");
+        thumbnailList.find("li").remove();
+        for (var i = 0; i < anhs.length; i++) {
+            var imgTag = $("<img>")
+                .addClass("image-list")
+                .attr("src", "/img/product/" + anhs[i].duongDan)
+                .attr("style", "width:70px;height:100px")
+                .attr("onclick", "changeImage(this)");
+            var liTag = $("<li>").append(imgTag);
+            $("#next-slide").parent().length
+                ? liTag.insertBefore($("#next-slide"))
+                : thumbnailList.append(liTag);
+        }
+
+        loadDGsp();
+        initslider();
+    });
+
+    function changeImage(element) {
+        var main_prodcut_image = document.getElementById('main_product_image');
+        main_prodcut_image.src = element.src;
+    }
+
+    const initslider = () => {
+        const imageList = document.querySelector("#thumbnail");
+        const slideButton = document.querySelectorAll(".slide-button");
+        slideButton.forEach(button => {
+            button.addEventListener("click", () => {
+                const direction = button.id === "prev-slide" ? -1 : 1;
+                const scrollAmount = imageList.clientWidth * direction;
+                imageList.scrollBy({ left: scrollAmount, behavior: "smooth" });
+            });
+        });
+    }
+
+    function addCart() {
+        var ctsp = chiTietSanPhams.find(p => p.maCTSP == document.getElementById("maSP").innerHTML);
+        var idctsp = ctsp.id;
+        var soLuong = parseInt(document.getElementById("sl").value);
+        if (ctsp.soLuong < soLuong) {
+            toastr.error('Số lượng không đủ vui lòng giảm số lượng', 'Error Alert', { timeOut: 1000 });
+        } else if (soLuong == 0 || isNaN(soLuong) == true) {
+            toastr.error('Vui lòng chọn lại số lượng', 'Error Alert', { timeOut: 1000 });
+        } else {
+            $.ajax({
+                async: true,
+                type: 'POST',
+                dataType: "json",
+                data: { id: idctsp, sl: document.getElementById("sl").value },
+                url: '/Cart/AddToCart',
+                success: function (response) {
+                    if (response.success == true) {
+                        toastr.success(response.message, 'Success Alert', { timeOut: 1000 });
+                    } else {
+                        toastr.error(response.message, 'Error Alert', { timeOut: 1000 });
+                    }
+                },
+                error: function (response) {
+                    toastr.error(response.message, 'Error Alert', { timeOut: 1000 });
+                }
+            });
+            $.ajax({
+                async: true,
+                type: 'POST',
+                dataType: "json",
+                data: { sl: document.getElementById("sl").value },
+                url: '/Home/TongSoLuong',
+                success: function (response) {
+                    if (response.success == true) {
+                        $('#tongsoluong').text(response.sl);
+                    }
+                },
+                error: function (response) {
+                    // Do nothing
+                }
+            });
+        }
+    }
+
+    function buyNow() {
+        var ctsp = chiTietSanPhams.find(p => p.maCTSP == document.getElementById("maSP").innerHTML);
+        var idctsp = ctsp.id;
+        var soLuong = parseInt(document.getElementById("sl").value);
+        if (ctsp.soLuong < soLuong) {
+            toastr.error('Số lượng không đủ vui lòng giảm số lượng', 'Error Alert', { timeOut: 1000 });
+        } else if (soLuong == 0 || isNaN(soLuong) == true) {
+            toastr.error('Vui lòng chọn lại số lượng', 'Error Alert', { timeOut: 1000 });
+        } else {
+            $.ajax({
+                async: true,
+                type: 'POST',
+                dataType: "json",
+                data: { id: idctsp, soLuong: document.getElementById("sl").value },
+                url: '/Cart/BuyNow',
+                success: function (response) {
+                    if (response.success == true) {
+                        location.href = '/Cart/ShoppingCart';
+                    } else {
+                        toastr.error(response.message, 'Error Alert', { timeOut: 1000 });
+                    }
+                },
+                error: function (response) {
+                    toastr.error(response.message, 'Error Alert', { timeOut: 1000 });
+                }
+            });
+            $.ajax({
+                async: true,
+                type: 'POST',
+                dataType: "json",
+                data: { sl: document.getElementById("sl").value },
+                url: '/Home/TongSoLuong',
+                success: function (response) {
+                    if (response.success == true) {
+                        $('#tongsoluong').text(response.sl);
+                    }
+                },
+                error: function (response) {
+                    // Do nothing
+                }
+            });
+        }
+    }
+
+    const starsTotal = 5;
+    document.addEventListener('DOMContentLoaded', getRatings);
+    let product;
+
+    function getRatings() {
+        var starPercentage = @Model.sosaoPercent;
+        var starPercentageRounded = `${Math.round(starPercentage / 10) * 10}%`;
+        document.querySelector(`#Sao .stars-inner`).style.width = starPercentageRounded;
+    }
+
+    var pageIndex = 1;
+    var pagesize = 5;
+    var idSP = '@Model.IDSanPham';
+    function loadDGsp() {
+        var request = { id: idSP, page: pageIndex, pageSize: pagesize };
+        $.ajax({
+            url: "/Home/ShowDanhGiabyIdSP",
+            type: "GET",
+            data: request,
+            success: function (response) {
+                $("#danhgia").empty();
+                if (response.data.length != 0) {
+                    $.each(response.data, function (i, item) {
+                        var starsHtml = "";
+                        for (var s = 1; s <= 5; s++) {
+                            if (s <= item.sao) {
+                                starsHtml += "<i class='fas fa-star text-warning'></i> ";
+                            } else {
+                                starsHtml += "<i class='fas fa-star star-light mr-1 main_star'></i>";
+                            }
+                        }
+                        $("#danhgia").append(
+                            "<div class='container' style='border-top: 1px solid #dee2e6;padding-top: 15px;'>" +
+                            "<div class='row' style='border-bottom:1px solid #dee2e6; padding-bottom: 20px; padding-top: 20px;'>" +
+                            "<div class='col-2'>" +
+                            "<h4 style='text-align: center; width: 60px; height: 60px; vertical-align: middle; background-color: gray; border-radius: 50%; display: table-cell;'>" +
+                            item.tenKH.substring(0, 1).toUpperCase() +
+                            "</h4>" +
+                            "</div>" +
+                            "<div class='col-10'>" +
+                            "<div><span>" + item.tenKH + "</span></div>" +
+                            "<div>" + starsHtml + "</div>" +
+                            "<div style='margin-top: 6px;'><span style='color:gray'>" + new Date(item.ngayDanhGia).toLocaleString("en-GB") + "</span></div>" +
+                            "<div style='margin-top: 6px;'><span>" + item.binhLuan + "</span></div>" +
+                            "</div>" +
+                            "</div>" +
+                            "</div>"
+                        );
+                    });
+                    pagingsp(response.total, function () {
+                        loadDGsp();
+                    });
+                }
+            },
+            error: function (err) {
+                console.log('Error:', err);
+            }
+        });
+    }
+
+    function pagingsp(totalrow, callback) {
+        var totalgages = Math.ceil(totalrow / pagesize);
+        $("#pagingsp").twbsPagination({
+            totalPages: totalgages,
+            visiblePages: 7,
+            first: 'Đầu',
+            last: 'Cuối',
+            prev: 'Trước',
+            next: 'Tiếp',
+            onPageClick: function (event, page) {
+                pageIndex = page;
+                setTimeout(callback, 200);
+            }
+        });
+    }
+
+    // Thêm chức năng tăng giảm số lượng
+    function decreaseQuantity() {
+        var input = document.getElementById("sl");
+        if (input.value > 1) {
+            input.value--;
+        }
+    }
+
+    function increaseQuantity() {
+        var input = document.getElementById("sl");
+        var ctsp = chiTietSanPhams.find(p => p.maCTSP == document.getElementById("maSP").innerHTML);
+        if (input.value < ctsp.soLuong) {
+            input.value++;
+        } else {
+            toastr.warning('Số lượng tối đa trong kho là ' + ctsp.soLuong, 'Warning Alert', { timeOut: 1000 });
+        }
+    }
+</script>
+<script src="https://kit.fontawesome.com/a75b73df5d.js" crossorigin="anonymous"></script>

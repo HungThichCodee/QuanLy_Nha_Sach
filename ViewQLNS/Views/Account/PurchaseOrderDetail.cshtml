@@ -1,0 +1,442 @@
+﻿@using DoAnCoSo_QuanLyNhaSach.Models;
+@using DoAnCoSo_QuanLyNhaSach.ViewModels;
+@model List<DonMuaChiTietViewModel>
+@{
+    Layout = "_Layout";
+    int tongtien = 0;
+    int giaSP = 0;
+    int tienShip = 0;
+    int? giaTri = null;
+    int? hinhThucGiamGia = null;
+    int diemSudung = 0;
+    int diemTich = 0;
+    int trangThaiLichSuTichDiem = 1;
+    int tileTieuDiem = 0;
+    int tileTichDiem = 0;
+    var trangthaiGiaoHang = 0;
+    var ngaythanhToan = DateTime.Now;
+    int trangthaiDanhGia = 0;
+    string tennguoinhan = "";
+    string SDT = "";
+    string email = "";
+    string diachi = "";
+    string phuongthucthanhtoan = "";
+    int loaiHD = 0;
+    List<LichSuTichDiem> lichSuTichDiems = new List<LichSuTichDiem>();
+}
+<style>
+    body {
+        font-family: 'Nunito Sans', sans-serif;
+        color: #333;
+    }
+
+    .card {
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border: none;
+        background-color: #fff;
+    }
+
+    .breadcrumb {
+        background-color: #f8f9fa;
+        border-radius: 6px;
+        padding: 15px;
+    }
+
+    .breadcrumb-item a {
+        color: #444;
+        font-weight: 600;
+        transition: color 0.3s ease;
+    }
+
+        .breadcrumb-item a:hover {
+            color: #f7941d;
+        }
+
+    .table {
+        background-color: #fff;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+        .table th, .table td {
+            vertical-align: middle;
+            padding: 15px;
+            font-size: 15px;
+        }
+
+        .table th {
+            background-color: #f8f9fa;
+            color: #333;
+            font-weight: 700;
+        }
+
+    .product__cart__item {
+        display: flex;
+        align-items: center;
+    }
+
+    .product__cart__item__pic img {
+        width: 70px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 5px;
+        margin-right: 15px;
+    }
+
+    .product__cart__item__text h6 {
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 5px;
+    }
+
+    .cart__price {
+        color: #333;
+        font-weight: 600;
+    }
+
+    .order-action-btn {
+        background-color: #212529;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: background-color 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .order-action-btn:hover {
+            background-color: #f7941d;
+            color: #fff;
+            text-decoration: none;
+        }
+
+    .order-details-section {
+        background-color: #f1f1f1;
+        padding: 40px 0;
+    }
+
+    .order-info-card {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #fff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+        .order-info-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .order-info-card div {
+            font-size: 14px;
+            color: #444;
+            margin-bottom: 8px;
+        }
+
+    .order-summary-table td {
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+        padding: 10px 20px;
+    }
+
+    @@media screen and (max-width: 991.98px) {
+        .table th, .table td
+
+    {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .order-action-btn {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .order-info-card {
+        padding: 15px;
+    }
+
+    }
+</style>
+
+<section class="order-details-section">
+    <div class="container py-5">
+        <!-- Breadcrumb -->
+        <div class="row">
+            <div class="col">
+                <nav aria-label="breadcrumb" class="bg-light rounded-3 p-3 mb-4">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/">Trang chủ</a></li>
+                        <li class="breadcrumb-item"><a asp-controller="Account" asp-action="PurchaseOrder">Đơn mua</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Đơn mua chi tiết</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Order Status -->
+        <div class="row">
+            <div class="col">
+                <nav aria-label="breadcrumb" class="bg-light rounded-3 p-3 mb-4">
+                    <ol class="breadcrumb mb-0">
+                        @if (Model.FirstOrDefault()?.TrangThaiGiaoHang == 2)
+                        {
+                            <li class="breadcrumb-item active" aria-current="page">Chờ xác nhận</li>
+                        }
+                        else if (Model.FirstOrDefault()?.TrangThaiGiaoHang == 3)
+                        {
+                            <li class="breadcrumb-item active" aria-current="page">Đang giao hàng</li>
+                        }
+                        else if (Model.FirstOrDefault()?.TrangThaiGiaoHang == 4)
+                        {
+                            <li class="breadcrumb-item active" aria-current="page">Đang hoàn hàng</li>
+                        }
+                        else if (Model.FirstOrDefault()?.TrangThaiGiaoHang == 5)
+                        {
+                            <li class="breadcrumb-item active" aria-current="page">Hoàn hàng thành công</li>
+                        }
+                        else if (Model.FirstOrDefault()?.TrangThaiGiaoHang == 6)
+                        {
+                            <li class="breadcrumb-item active" aria-current="page">Hoàn thành</li>
+                        }
+                        else if (Model.FirstOrDefault()?.TrangThaiGiaoHang == 7)
+                        {
+                            <li class="breadcrumb-item active" aria-current="page">Đơn hủy</li>
+                        }
+                        else if (Model.FirstOrDefault()?.TrangThaiGiaoHang == 8)
+                        {
+                            <li class="breadcrumb-item active" aria-current="page">Chờ xác nhận hủy</li>
+                        }
+                        else if (Model.FirstOrDefault()?.TrangThaiGiaoHang == 9)
+                        {
+                            <li class="breadcrumb-item active" aria-current="page">Chờ xác nhận hoàn hàng</li>
+                        }
+                        else if (Model.FirstOrDefault()?.TrangThaiGiaoHang == 10)
+                        {
+                            <li class="breadcrumb-item active" aria-current="page">Chờ đóng hàng</li>
+                        }
+                    </ol>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Order Items Table -->
+        <div class="card mb-4">
+            <div class="card-body p-0">
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Sản phẩm</th>
+                            <th>Đơn giá</th>
+                            <th>Số lượng</th>
+                            <th>Thành tiền</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="product__cart__item">
+                                    <div class="product__cart__item__pic">
+                                        <img src="/img/product/@item.DuongDan" alt="@item.TenSanPham">
+                                    </div>
+                                    <div class="product__cart__item__text">
+                                        <h6>@item.TenSanPham</h6>
+                                    </div>
+                                </td>
+                                <td class="cart__price">@item.DonGia.ToString("n0").Replace(',', '.') VNĐ</td>
+                                <td class="cart__price">@item.SoLuong</td>
+                                <td class="cart__price">@((item.DonGia * item.SoLuong).ToString("n0").Replace(',', '.')) VNĐ</td>
+                                @if (item.TrangThaiGiaoHang == 6 && item.TrangThaiDanhGia == 0)
+                                {
+                                    <td class="cart__price">
+                                        <a class="order-action-btn" asp-controller="Account" asp-action="ReviewProducts" asp-route-idCTHD="@item.IDCTHD">Đánh giá sản phẩm</a>
+                                    </td>
+                                }
+                                @{
+                                    giaSP += item.DonGia * item.SoLuong;
+                                    tienShip = item.TienShip;
+                                    giaTri = item.GiaTri;
+                                    diemSudung = item.lichSuTichDiems.FirstOrDefault(p => p.TrangThai == 0) != null ? item.lichSuTichDiems.FirstOrDefault(p => p.TrangThai == 0).Diem : 0;
+                                    diemTich = item.lichSuTichDiems.FirstOrDefault(p => p.TrangThai == 1) != null ? item.lichSuTichDiems.FirstOrDefault(p => p.TrangThai == 1).Diem : 0;
+                                    trangThaiLichSuTichDiem = item.lichSuTichDiems.FirstOrDefault(p => p.TrangThai == 0) != null ? 0 : 1;
+                                    hinhThucGiamGia = item.HinhThucGiamGia;
+                                    tileTieuDiem = item.TiLeTieuDiem;
+                                    tileTichDiem = item.TiLeTichDiem;
+                                    trangthaiGiaoHang = item.TrangThaiGiaoHang;
+                                    ngaythanhToan = Convert.ToDateTime(item.NgayThanhToan);
+                                    trangthaiDanhGia += item.TrangThaiDanhGia;
+                                    lichSuTichDiems = item.lichSuTichDiems;
+                                    tennguoinhan = item.TenNguoiNhan;
+                                    SDT = item.SDT;
+                                    email = item.Email;
+                                    diachi = item.DiaChi;
+                                    phuongthucthanhtoan = item.PhuongThucThanhToan;
+                                    loaiHD = item.LoaiHoaDon;
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <table class="order-summary-table">
+                    <tbody>
+                        @{
+                            if (hinhThucGiamGia == 1)
+                            {
+                                if (trangThaiLichSuTichDiem == 0)
+                                {
+                                    tongtien = Convert.ToInt32(giaSP - giaSP * (Convert.ToDouble(giaTri) / 100)) + tienShip - diemSudung * tileTieuDiem;
+                                }
+                                else
+                                {
+                                    tongtien = Convert.ToInt32(giaSP - giaSP * (Convert.ToDouble(giaTri) / 100)) + tienShip;
+                                }
+                            }
+                            else if (hinhThucGiamGia == 0)
+                            {
+                                if (trangThaiLichSuTichDiem == 0)
+                                {
+                                    tongtien = giaSP - Convert.ToInt32(giaTri) + tienShip - diemSudung * tileTieuDiem;
+                                }
+                                else
+                                {
+                                    tongtien = giaSP - Convert.ToInt32(giaTri) + tienShip;
+                                }
+                            }
+                            else
+                            {
+                                if (trangThaiLichSuTichDiem == 0)
+                                {
+                                    tongtien = giaSP + tienShip - diemSudung * tileTieuDiem;
+                                }
+                                else
+                                {
+                                    tongtien = giaSP + tienShip;
+                                }
+                            }
+                            int diemsudung = diemSudung * tileTieuDiem;
+                            int diemtich = diemTich != 0 ? giaSP / tileTichDiem : 0;
+                        }
+                        <tr>
+                            <td>Giá sản phẩm</td>
+                            <td style="text-align: right;">@giaSP.ToString("n0").Replace(',', '.') VNĐ</td>
+                        </tr>
+                        @if (loaiHD == 0)
+                        {
+                            <tr>
+                                <td>Phí vận chuyển</td>
+                                <td style="text-align: right;">+ @tienShip.ToString("n0").Replace(',', '.') VNĐ</td>
+                            </tr>
+                        }
+                        @if (hinhThucGiamGia == 1)
+                        {
+                            <tr>
+                                <td>Voucher</td>
+                                <td style="text-align: right;">- @giaTri%</td>
+                            </tr>
+                        }
+                        else if (hinhThucGiamGia == 0)
+                        {
+                            <tr>
+                                <td>Voucher</td>
+                                <td style="text-align: right;">- @Convert.ToInt32(giaTri).ToString("n0").Replace(',', '.') VNĐ</td>
+                            </tr>
+                        }
+                        @foreach (var item in lichSuTichDiems)
+                        {
+                            if (item.TrangThai == 0 && diemsudung > 0)
+                            {
+                                <tr>
+                                    <td>Điểm sử dụng</td>
+                                    <td style="text-align: right;">- @diemsudung.ToString("n0").Replace(',', '.') VNĐ</td>
+                                </tr>
+                            }
+                        }
+                        <tr>
+                            <td>Tổng tiền</td>
+                            <td style="text-align: right;">@tongtien.ToString("n0").Replace(',', '.') VNĐ</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Order Information -->
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                @if (loaiHD == 0)
+                {
+                    <div class="order-info-card">
+                        <h4>Địa Chỉ Nhận Hàng</h4>
+                        <div><strong>@tennguoinhan</strong></div>
+                        <div>@diachi</div>
+                        <div>@SDT</div>
+                        <div>@email</div>
+                    </div>
+                }
+            </div>
+            <div class="col-lg-6 mb-4">
+                <div class="order-info-card">
+                    @foreach (var item in lichSuTichDiems)
+                    {
+                        if (item.TrangThai == 1 && diemtich > 0)
+                        {
+                            <div style="margin-bottom: 15px;">
+                                <strong>Điểm được tích</strong>: @diemtich.ToString("n0").Replace(',', '.') Điểm
+                            </div>
+                        }
+                    }
+                    <div><strong>Phương thức thanh toán</strong>: @phuongthucthanhtoan</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        @if (trangthaiGiaoHang == 2)
+        {
+            <div class="text-end">
+                <a class="order-action-btn" asp-controller="Account" asp-action="HuyDonHang" asp-route-idHoaDon="@Model.First().ID">Hủy đơn hàng</a>
+            </div>
+        }
+        else if (trangthaiGiaoHang == 6 && DateTime.Now.Subtract(ngaythanhToan).TotalDays < 3 && trangthaiDanhGia == 0)
+        {
+            <div class="text-end">
+                <a class="order-action-btn" asp-controller="Account" asp-action="DoiTraHang" asp-route-idHoaDon="@Model.First().ID">Hoàn hàng</a>
+            </div>
+        }
+        else if (trangthaiGiaoHang == 8)
+        {
+            <div class="text-end">
+                <a class="order-action-btn" asp-controller="Account" asp-action="HoanTacHuyDonHang" asp-route-idHoaDon="@Model.First().ID">Hoàn tác hủy đơn hàng</a>
+            </div>
+        }
+        else if (trangthaiGiaoHang == 9)
+        {
+            <div class="text-end">
+                <a class="order-action-btn" asp-controller="Account" asp-action="HoanTacDoiTraHang" asp-route-idHoaDon="@Model.First().ID">Hoàn tác hoàn hàng</a>
+            </div>
+        }
+        else if (trangthaiGiaoHang == 3)
+        {
+            <div class="text-end">
+                <a class="order-action-btn" asp-controller="Account" asp-action="XacNhanGHTC" asp-route-idHoaDon="@Model.First().ID">Xác nhận giao hàng thành công</a>
+            </div>
+        }
+    </div>
+</section>

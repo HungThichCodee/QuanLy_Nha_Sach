@@ -1,0 +1,143 @@
+﻿@model DoAnCoSo_QuanLyNhaSach.ViewModels.SanPham.SanPhamRequest
+
+@{
+    ViewData["Title"] = "AddSanPham";
+}
+
+<h1>Thêm sản phẩm</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="AddSanPham" enctype="multipart/form-data">
+            <div class="form-group">
+                <label asp-for="Ten" class="control-label"></label>
+                <input asp-for="Ten" class="form-control" autocomplete="off" />
+                <span asp-validation-for="Ten" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MoTa" class="control-label"></label>
+                <div id="editor-container" style="height: 200px; background-color: white;"></div>
+                <textarea asp-for="MoTa" id="MoTa" style="display:none;"></textarea>
+                <span asp-validation-for="MoTa" class="text-danger"></span>
+            </div>
+           
+            <div class="form-group">
+                <label class="control-label">Tác Giả</label>
+                <input asp-for="TenTacGia" class="form-control" list="tacgia" autocomplete="off"/>
+                <datalist id="tacgia"></datalist>
+                <span asp-validation-for="TenTacGia" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <label class="control-label">Loại sản phẩm cha</label>
+                <input asp-for="TenLoaiSPCha" class="form-control" list="loaiSPCha" id="ipLoaiSPCha" autocomplete="off"/>
+                <datalist id="loaiSPCha"></datalist>
+            </div>
+            <div class="form-group">
+                <label class="control-label">Loại sản phẩm con</label>
+                <input asp-for="TenLoaiSPCon" class="form-control" list="loaiSPCon" autocomplete="off" />
+                <datalist id="loaiSPCon"></datalist>
+                <span asp-validation-for="TenLoaiSPCon" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Thêm" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+<script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var quill = new Quill('#editor-container', {
+        theme: 'snow',
+        placeholder: 'Nhập mô tả sản phẩm...',
+        modules: {
+          toolbar: [
+            ['bold', 'italic', 'underline', 'strike'],        // toggled buttons
+            ['blockquote', 'code-block'],
+
+            [{ 'header': 1 }, { 'header': 2 }],               // custom button values
+            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+            [{ 'script': 'sub'}, { 'script': 'super' }],      // superscript/subscript
+            [{ 'indent': '-1'}, { 'indent': '+1' }],          // outdent/indent
+            [{ 'direction': 'rtl' }],                         // text direction
+
+            [{ 'size': ['small', false, 'large', 'huge'] }],  // custom dropdown
+            [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+
+            [{ 'color': [] }, { 'background': [] }],          // dropdown with defaults from theme
+            [{ 'font': [] }],
+            [{ 'align': [] }],
+
+            ['clean']                                         // remove formatting button
+          ]
+        }
+      });
+
+      // Khi submit form, copy nội dung HTML vào textarea
+      var form = document.querySelector('form');
+      form.onsubmit = function () {
+        var html = quill.root.innerHTML;
+        document.getElementById('MoTa').value = html;
+      };
+    });
+</script>
+
+<script src="~/js/jquery-3.3.1.min.js"></script>
+<script>
+   
+    $(document).ready(function () {
+        $.ajax({
+            type: "GET",
+            dataType: "json",
+            url: "/Admin/GetLoaiSPCha",
+            success: function (response) {
+                for (var i = 0; i < response.length; i++) {
+                    var rows = "<option value='" + response[i].ten + "'>" + response[i].ten + "</option>";
+                    $('#loaiSPCha').append(rows);
+                }
+            }
+        });
+        
+        $.ajax({
+            type: "GET",
+            dataType: "json",
+            url: "/Admin/GetAllTacGia",
+            success: function (response) {
+                for (var i = 0; i < response.length; i++) {
+                    var rows = "<option value='" + response[i].ten + "'>" + response[i].ten + "</option>";
+                    $('#tacgia').append(rows);
+                }
+            }
+        });
+      
+        
+    });
+    $("#ipLoaiSPCha").change(function () {
+        var value = $("#ipLoaiSPCha").val();
+        $.ajax({
+            type: "GET",
+            dataType: "json",
+            data: { tenLoaiSPCha: value },
+            url: "/Admin/GetLoaiSPCon",
+            success: function (response) {
+                if (response.trangThai == true) {
+                    $('#loaiSPCon').empty();
+                    for (var i = 0; i < response.ketQua.length; i++) {
+                        var rows = "<option value='" + response.ketQua[i].ten + "'>" + response.ketQua[i].ten + "</option>";
+                        $('#loaiSPCon').append(rows);
+                    }
+                }               
+            }
+        });
+    });
+   
+</script>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

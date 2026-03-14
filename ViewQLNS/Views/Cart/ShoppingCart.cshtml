@@ -1,0 +1,207 @@
+﻿@using DoAnCoSo_QuanLyNhaSach.ViewModels.SanPham
+@model List<GioHangRequest>
+@{
+    Layout = "_Layout";
+    string? temp = TempData.Peek("TongTien") as string;
+    string tongTien = temp == null ? "0" : temp;
+    string? soLuong = TempData.Peek("SoLuong") as string ?? "0";
+}
+
+<!-- Breadcrumb Section Begin -->
+<style>
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    .quantity-btn {
+        background-color: #f2f2f2;
+        border: 1px solid #ddd;
+        padding: 5px 10px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+        .quantity-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+    .error-message {
+        color: #dc3545;
+        font-size: 12px;
+        display: none;
+    }
+</style>
+<section class="breadcrumb-option">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb__text">
+                    <h4>Giỏ hàng</h4>
+                    <div class="breadcrumb__links">
+                        <a href="@Url.Action("Index", "Home")">Trang chủ</a>
+                        <a href="@Url.Action("Shop", "Home")">Cửa hàng</a>
+                        <span>Giỏ hàng</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Breadcrumb Section End -->
+<!-- Shopping Cart Section Begin -->
+<section class="shopping-cart spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="shopping__cart__table">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th>Giá bán</th>
+                                <th>Số lượng</th>
+                                <th>Tổng cộng</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="product__cart__item">
+                                        <div class="product__cart__item__pic">
+                                            <a asp-controller="Home" asp-action="ProductDetailFromCart" asp-route-idctsp="@item.IDChiTietSanPham">
+                                                <img style="height:120px;width:100px" src="/img/product/@item.Anh" alt="@item.Ten">
+                                            </a>
+                                        </div>
+                                        <div class="product__cart__item__text">
+                                            <h6>@item.Ten</h6>
+                                        </div>
+                                    </td>
+                                    <td class="cart__price">@item.DonGia.Value.ToString("n0").Replace(',', '.') VNĐ</td>
+                                    <td class="quantity__item">
+                                        <div class="quantity">
+                                            <button class="quantity-btn" onclick="updateQuantity('@item.IDChiTietSanPham', -1)">-</button>
+                                            <input class="soLuongCart" name="@item.IDChiTietSanPham" type="number" value="@item.SoLuong" min="1" style="width: 50px; text-align: center;">
+                                            <button class="quantity-btn" onclick="updateQuantity('@item.IDChiTietSanPham', 1)">+</button>
+                                            <p id="validate_@item.IDChiTietSanPham" class="error-message">Số lượng không thể đáp ứng</p>
+                                        </div>
+                                    </td>
+                                    <td class="cart__price__sub" data-id="@item.IDChiTietSanPham">@((item.DonGia.Value * item.SoLuong).ToString("n0").Replace(',', '.')) VNĐ</td>
+                                    <td class="cart__close"><a asp-controller="Cart" asp-action="DeleteFromCart" asp-route-id="@item.IDChiTietSanPham"><i class="fa fa-close"></i></a></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="row">
+                    <div class="col-lg-6 col-md-6 col-sm-6">
+                        <div class="continue__btn">
+                            <a href="@Url.Action("Shop", "Home")" class="btn btn-outline-primary">Tiếp tục mua sắm</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-6">
+                        <div class="continue__btn text-right">
+                            <a href="@Url.Action("CheckOut", "CheckOut")" class="btn btn-primary" onclick="return CheckCart()">Mua hàng</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="cart__total bg-light p-3">
+                    <h6 class="text-dark">Tổng số giỏ hàng</h6>
+                    <ul class="list-unstyled">
+                        <li>Tổng <span id="SubTotal" class="float-right text-dark font-weight-bold">@Convert.ToInt32(tongTien).ToString("n0") VNĐ</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Shopping Cart Section End -->
+<script>
+    var checkSoLuong = [];
+
+    $(document).ready(function () {
+        updateCart();
+    });
+
+    function updateQuantity(id, change) {
+        var input = $(`input[name="${id}"]`);
+        var currentValue = parseInt(input.val());
+        var newValue = currentValue + change;
+        if (newValue < 1) newValue = 1;
+        input.val(newValue);
+        updateCart();
+    }
+
+        function updateCart() {
+        var dl = document.getElementsByClassName("soLuongCart");
+        var lst = [];
+        for (var i = 0; i < dl.length; i++) {
+            lst.push(dl[i].name + dl[i].value);
+        }
+        var postData = { dssl: lst };
+        $.ajax({
+            async: true,
+            type: 'POST',
+            dataType: "json",
+            data: postData,
+            url: '/Cart/UpdateCart',
+            success: function (response) {
+                if (response.success) {
+                    // Cập nhật số tiền của từng sản phẩm
+                    if (response.data && response.data.length > 0) {
+                        response.data.forEach(item => {
+                            var idField = item.IDChiTietSanPham || item.idChiTietSanPham;
+                            var subTotalElement = $(`.cart__price__sub[data-id="${idField}"]`);
+                            if (subTotalElement.length) {
+                                var donGia = item.DonGia || item.donGia || parseFloat(subTotalElement.closest('tr').find('.cart__price').text().replace(' VNĐ', '').replace(/\./g, ''));
+                                var soLuong = item.SoLuong || item.soLuong || parseInt($(`input[name="${idField}"]`).val());
+                                if (donGia && soLuong) {
+                                    var tongTienHang = donGia * soLuong;
+                                    subTotalElement.text(tongTienHang.toLocaleString('vi-VN') + " VNĐ");
+                                }
+                            }
+
+                            var errorMsg = $(`#validate_${idField}`);
+                            if ((item.hetHang === false || item.hetHang === undefined) || (item.SoLuong && item.SoLuong > 0) || (item.soLuong && item.soLuong > 0)) {
+                                errorMsg.hide();
+                            } else {
+                                errorMsg.show();
+                            }
+                        });
+
+                        checkSoLuong = response.data.filter(x => x.hetHang === false).length <= 0;
+                    }
+
+                    // Cập nhật tổng tiền giỏ hàng ngay lập tức
+                    if (response.tongTien) {
+                        $('#SubTotal').text(response.tongTien.toLocaleString('vi-VN') + " VNĐ");
+                    }
+
+                    // Cập nhật số lượng trên icon
+                    $('#tongsoluong').text(response.cout);
+                } else {
+                    toastr.error(response.message, 'Lỗi', { timeOut: 3000 });
+                }
+            },
+            error: function (response) {
+                toastr.error('Cập nhật giỏ hàng thất bại', 'Lỗi', { timeOut: 3000 });
+            }
+        });
+    }
+
+    function CheckCart() {
+        if (@Model.Count == 0) {
+            toastr.warning('Vui lòng thêm sản phẩm vào giỏ hàng', 'Cảnh báo', { timeOut: 3000 });
+            return false;
+        } else if (checkSoLuong === false) { // Điều chỉnh giống phiên bản cũ
+            toastr.error('Số lượng yêu cầu không thể đáp ứng', 'Lỗi', { timeOut: 3000 });
+            return false;
+        }
+        return true;
+    }
+</script> 

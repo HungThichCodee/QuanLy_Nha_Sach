@@ -1,0 +1,962 @@
+﻿﻿﻿@using DoAnCoSo_QuanLyNhaSach.ViewModels.Account
+@using Newtonsoft.Json;
+@using DoAnCoSo_QuanLyNhaSach.ViewModels;
+@{
+    var loginInfor = new LoginViewModel();
+    string? session = Context.Session.GetString("LoginInfor");
+    if (!string.IsNullOrEmpty(session))
+    {
+        loginInfor = JsonConvert.DeserializeObject<LoginViewModel>(session) ?? new LoginViewModel();
+    }
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="Nhà sách HHD - Sách và văn phòng phẩm chất lượng" />
+    <meta name="keywords" content="Nhà sách, sách, văn phòng phẩm, HHD" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Nhà Sách HHD</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Font Awesome (v6) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Toastr CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.0.2/css/toastr.min.css" />
+
+    <!-- Boxicons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css" />
+
+    <style>
+        /* Reset and base */
+        body {
+            margin: 0;
+            font-family: 'Nunito Sans', sans-serif;
+            background-color: #fff;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Header top bar */
+        .header-top {
+            background-color: #212529; /* dark gray */
+            color: #fff;
+            font-size: 14px;
+            padding: 0.5rem 0;
+            user-select: none;
+        }
+
+            .header-top a {
+                color: #fff;
+                transition: color 0.3s ease;
+            }
+
+                .header-top a:hover {
+                    color: #f7941d;
+                    text-decoration: underline;
+                }
+
+            .header-top .container {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-weight: 400;
+            }
+
+        /* Navbar */
+        nav.navbar {
+            background-color: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            z-index: 1030;
+        }
+
+        /* Logo */
+        .header-logo img {
+            max-height: 90px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+            .header-logo img:hover {
+                transform: scale(1.08);
+            }
+
+        /* Search form */
+        form#searchForm {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+        }
+
+        #headerSearchInput {
+            width: 100%;
+            border-radius: 25px;
+            padding: 0.45rem 3rem 0.45rem 1.3rem;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.1);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            outline-offset: 0;
+        }
+
+            #headerSearchInput:focus {
+                border-color: #f7941d;
+                box-shadow: 0 0 8px rgba(247, 148, 29, 0.4);
+                outline: none;
+            }
+
+        #headerSearchBtn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: #f7941d;
+            color: white;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            transition: background-color 0.3s ease;
+        }
+
+            #headerSearchBtn:hover {
+                background-color: #d97f00;
+            }
+
+        /* Search results dropdown */
+        .search-results-dropdown {
+            position: absolute;
+            top: 110%;
+            left: 0;
+            right: 0;
+            max-height: 300px;
+            overflow-y: auto;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            z-index: 1100;
+            display: none;
+        }
+
+            .search-results-dropdown a {
+                display: flex;
+                align-items: center;
+                padding: 10px 15px;
+                font-size: 14px;
+                color: #333;
+                border-bottom: 1px solid #eee;
+                transition: background-color 0.2s ease;
+            }
+
+                .search-results-dropdown a:last-child {
+                    border-bottom: none;
+                }
+
+                .search-results-dropdown a:hover {
+                    background-color: #fef5e7;
+                }
+
+                .search-results-dropdown a img {
+                    width: 50px;
+                    height: 70px;
+                    object-fit: cover;
+                    margin-right: 15px;
+                    border-radius: 5px;
+                }
+
+                .search-results-dropdown a div {
+                    flex: 1;
+                }
+
+        /* giá gốc*/
+        .original-price {
+            color: #777;
+            text-decoration: line-through;
+            font-size: 12px;
+            margin-left: 8px;
+        }
+
+
+        /* Mục lịch sử tìm kiếm */
+        /* Dropdown lịch sử tìm kiếm được nâng cấp */
+        .search-results-dropdown.history {
+            margin-top: 5px;
+            border-top: 1px solid #eee;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            padding: 5px 0;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            font-size: 14px;
+            color: #333;
+            transition: background-color 0.3s ease;
+        }
+
+            .history-item:hover {
+                background-color: #fef5e7;
+                border-radius: 4px;
+            }
+
+            .history-item a {
+                color: #444;
+                text-decoration: none;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                max-width: 80%;
+                padding-right: 10px;
+            }
+
+                .history-item a:hover {
+                    color: #f7941d;
+                }
+
+            .history-item .delete-history-item {
+                color: #f7941d;
+                cursor: pointer;
+                font-size: 14px;
+                padding: 2px 6px;
+                border-radius: 50%;
+                transition: color 0.3s ease, background-color 0.3s ease;
+            }
+
+                .history-item .delete-history-item:hover {
+                    color: #fff;
+                    background-color: #f7941d;
+                    transform: scale(1.1);
+                }
+
+        .clear-history {
+            padding: 10px;
+            text-align: center;
+            color: #f7941d;
+            cursor: pointer;
+            font-weight: 600;
+            border-top: 1px solid #eee;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+            .clear-history:hover {
+                background-color: #fef5e7;
+                color: #d97f00;
+            }
+
+        /* Định dạng giá trong lịch sử tìm kiếm */
+        .history-item .price {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-left: 10px;
+            font-size: 12px;
+        }
+
+            .history-item .price .current-price {
+                color: blue;
+                font-weight: 700;
+                margin-bottom: 2px;
+            }
+
+            .history-item .price .original-price {
+                color: #777;
+                text-decoration: line-through;
+                font-size: 10px;
+            }
+
+        /* Thêm hiệu ứng mượt mà khi cuộn */
+        .search-results-dropdown.history::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .search-results-dropdown.history::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .search-results-dropdown.history::-webkit-scrollbar-thumb {
+            background: #f7941d;
+            border-radius: 4px;
+        }
+
+            .search-results-dropdown.history::-webkit-scrollbar-thumb:hover {
+                background: #d97f00;
+            }
+
+
+        /* Navbar links */
+        .navbar-nav .nav-link {
+            font-weight: 600;
+            font-size: 16px;
+            color: #444 !important;
+            padding: 8px 15px;
+            transition: color 0.3s ease;
+        }
+
+            .navbar-nav .nav-link:hover,
+            .navbar-nav .nav-link:focus {
+                color: #f7941d !important;
+                text-decoration: none;
+            }
+
+        /* User dropdown toggle */
+        .user-dropdown-toggle {
+            color: #333;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+            padding-right: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+            .user-dropdown-toggle:hover {
+                color: #f7941d;
+            }
+
+        /* Cart icon style */
+        .header__nav__option {
+            position: relative;
+            cursor: pointer;
+        }
+
+            .header__nav__option .cart-count {
+                position: absolute;
+                top: -8px;
+                right: -10px;
+                background-color: #f44336;
+                color: white;
+                font-size: 11px;
+                font-weight: 700;
+                border-radius: 50%;
+                padding: 2px 6px;
+                min-width: 20px;
+                text-align: center;
+                line-height: 1;
+            }
+
+        /* Dropdown menu */
+        .dropdown-menu {
+            border-radius: 6px;
+            box-shadow: 0 6px 12px rgb(0 0 0 / 0.15);
+            font-size: 15px;
+            min-width: 180px;
+            padding: 0;
+            overflow: hidden;
+        }
+
+            .dropdown-menu li a {
+                padding: 10px 18px;
+                color: #444 !important;
+                font-weight: 600;
+                transition: background-color 0.3s ease;
+            }
+
+                .dropdown-menu li a:hover {
+                    background-color: #f7a81d;
+                    color: #fff !important;
+                }
+
+        /* Responsive tweaks */
+        @@media screen and (max-width: 991.98px) {
+            #searchForm {
+                max-width: 100%;
+                margin: 0 0 0.75rem 0;
+                width: 100%;
+            }
+
+            #headerSearchInput {
+                font-size: 14px;
+            }
+        }
+
+        /* Footer */
+        /* Footer */
+        footer {
+            background-color: #212529;
+            color: #ddd;
+            font-size: 14px;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 180px;
+            margin-bottom: 1.5rem;
+        }
+
+            .footer-section h6 {
+                color: #fff;
+                font-weight: 700;
+                margin-bottom: 1rem;
+                text-transform: uppercase;
+                font-size: 16px;
+            }
+
+            .footer-section ul {
+                list-style: none;
+                padding: 0;
+                text-align: left;
+            }
+
+                .footer-section ul li {
+                    margin-bottom: 0.5rem;
+                }
+
+                    .footer-section ul li a {
+                        color: #ddd;
+                        text-decoration: none;
+                        transition: color 0.3s;
+                    }
+
+                        .footer-section ul li a:hover {
+                            color: #fff;
+                        }
+
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 200px;
+        }
+
+            .logo-section img {
+                max-width: 150px;
+                margin-bottom: 1rem;
+            }
+
+            .logo-section p {
+                margin: 0;
+                line-height: 1.5;
+            }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+
+            .social-icons a {
+                color: #ddd;
+                font-size: 18px;
+                text-decoration: none;
+                transition: color 0.3s;
+            }
+
+                .social-icons a:hover {
+                    color: #fff;
+                }
+
+        .app-links {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+            .app-links img {
+                height: 40px;
+            }
+
+        .payment-logos {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+
+            .payment-logos img {
+                height: 30px;
+                filter: grayscale(100%);
+                transition: filter 0.3s;
+            }
+
+                .payment-logos img:hover {
+                    filter: grayscale(0%);
+                }
+
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 1rem;
+            font-size: 12px;
+            color: #b7b7b7;
+            width: 100%;
+            text-align: center;
+            margin-top: 1rem;
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- Header top -->
+    <div class="header-top">
+        <div class="container">
+            <div>Đăng ký ngay tài khoản để hưởng những ưu đãi hấp dẫn</div>
+            <div><a href="#">Câu hỏi thường gặp</a></div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container d-flex align-items-center justify-content-between">
+            <!-- Logo -->
+            <a class="navbar-brand header-logo" asp-controller="TrangChu" asp-action="Index">
+                <img src="/img/LogoNhaSachHHD3.png" alt="Nhà Sách HHD" />
+            </a>
+
+            <!-- Search -->
+            <form id="searchForm" class="d-none d-lg-block position-relative mx-auto" onsubmit="return false;">
+                <input id="headerSearchInput" type="search" placeholder="Tìm kiếm sản phẩm..." autocomplete="off" />
+                <button id="headerSearchBtn" type="button" aria-label="Search"><i class="fa fa-search"></i></button>
+                <div id="headerSearchResults" class="search-results-dropdown"></div>
+                <div id="headerSearchHistory" class="search-results-dropdown history" style="display: none;"></div>
+            </form>
+
+            <!-- Navbar menu & user/cart -->
+            <div class="collapse navbar-collapse justify-content-end" id="navbarMain">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link" asp-controller="TrangChu" asp-action="Index">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Shop">Cửa hàng</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Contacts">Liên lạc</a></li>
+                </ul>
+
+                <ul class="navbar-nav ms-4 align-items-center">
+                    <!-- User dropdown/login -->
+                    <li class="nav-item dropdown">
+                        @if (loginInfor.Ten != null)
+                        {
+                            <a class="nav-link dropdown-toggle user-dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa fa-user-circle me-1"></i> @loginInfor.Ten
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" asp-controller="Account" asp-action="Profile">Thông tin cá nhân</a></li>
+                                <li><a class="dropdown-item" asp-controller="Account" asp-action="PurchaseOrder">Đơn mua</a></li>
+                                @if (loginInfor.vaiTro == 0)
+                                {
+                                    <li><a class="dropdown-item" asp-controller="BanHangTaiQuay" asp-action="BanHang">Quản lý cửa hàng</a></li>
+                                }
+                                <li><a class="dropdown-item" asp-controller="Account" asp-action="LogOut">Đăng xuất</a></li>
+                            </ul>
+                        }
+                        else
+                        {
+                            <a class="nav-link text-dark fw-semibold" asp-controller="Account" asp-action="Login" asp-route-actionName="Index">
+                                <i class="fa fa-sign-in-alt me-1"></i> Đăng nhập
+                            </a>
+                        }
+                    </li>
+
+                    <!-- Cart Partial -->
+                    <li class="nav-item ms-3">
+                        <div class="header__nav__option">
+                            @await Html.PartialAsync("CartPartial.cshtml")
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container pt-4 pb-5">
+        @RenderBody()
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="row">
+                <div class="col-md-4 footer-section">
+                    <img src="" alt="HHD Logo" style="margin-bottom: 1rem;">
+                    <p>Lầu 5, 387-389 Hai Bà Trưng, Quận 3 TP HCM</p>
+                    <p>Công Ty Cổ Phần Phát Hành Sách TP HCM - FAHASA</p>
+                    <p>60 - 62 Lê Lợi, Quận 1, TP.HCM, Việt Nam</p>
+                    <p>Fahasa.com hàng ngày hàng giờ đang nỗ lực không ngừng để mang đến cho bạn những cuốn sách hay nhất.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div>
+                        <!--logo appstore  chplay-->
+                    </div>
+                </div>
+                <div class="col-md-4 footer-section">
+                    <h6>ĐIỀU VƯỢNG</h6>
+                    <ul>
+                        <li><a href="#">Điều khoản sử dụng</a></li>
+                        <li><a href="#">Chính sách bảo mật thông tin cá nhân</a></li>
+                        <li><a href="#">Chính sách bảo mật thanh toán</a></li>
+                        <li><a href="#">Giới thiệu Fahasa</a></li>
+                        <li><a href="#">Hệ thống trung tâm - nhà sách</a></li>
+                    </ul>
+                    <h6>HỖ TRỢ</h6>
+                    <ul>
+                        <li><a href="#">Chính sách đổi - trả - hoàn tiền</a></li>
+                        <li><a href="#">Chính sách bảo hành - đổi hàng</a></li>
+                        <li><a href="#">Chính sách vận chuyển</a></li>
+                        <li><a href="#">Chính sách khách sỉ</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 footer-section">
+                    <h6>TÀI KHOẢN CỦA TÔI</h6>
+                    <ul>
+                        <li><a href="#">Đăng nhập/Tạo mới tài khoản</a></li>
+                        <li><a href="#">Thay đổi địa chỉ nhận hàng</a></li>
+                        <li><a href="#">Chi tiết tài khoản</a></li>
+                        <li><a href="#">Lịch sử mua hàng</a></li>
+                    </ul>
+                    <h6>LIÊN HỆ</h6>
+                    <p class="contact-info">60-62 Lê Lợi, Q.1, TP.HCM</p>
+                    <p class="contact-info"><a href="mailto:cskh@fahasa.com.vn">cskh@fahasa.com.vn</a></p>
+                    <p class="contact-info"><a href="tel:1900636467">1900636467</a></p>
+                    <div class="payment-logos">
+                        <img src="/img/paymentvnpay.png" alt="VNPAY">
+                        <img src="/img/logomomo.png" alt="MoMo">
+                        <img src="/img/logoshopepay.png" alt="ShopeePay">
+                        <img src="/img/logozalopay.png" alt="ZaloPay">
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Giấy chứng nhận Đăng ký Kinh doanh số 0304132047 do Sở Kế hoạch và Đầu tư Thành phố Hồ Chí Minh cấp ngày 22/02/2005, ngày thay đổi lần thứ 10, ngày 20/05/2022.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/jquery-3.3.1.min.js"></script>
+
+    <script>
+             $(function () {
+            // Khởi tạo lịch sử tìm kiếm từ LocalStorage
+            let searchHistory = JSON.parse(localStorage.getItem('searchHistory')) || [];
+
+            // Hàm hiển thị lịch sử tìm kiếm
+            function showSearchHistory(query = '') {
+            $('#headerSearchHistory').empty();
+            let filteredHistory = query
+                ? searchHistory.filter(item => item.ten.toLowerCase().includes(query.toLowerCase()))
+                : searchHistory;
+            if (filteredHistory.length === 0) {
+                $('#headerSearchHistory').hide();
+                return;
+            }
+            let html = '';
+            filteredHistory.forEach((item, index) => {
+                const historyItem = typeof item === 'string' ? { ten: item, id: null } : item;
+                const linkUrl = historyItem.id
+                    ? `/Home/ProductDetail?idSanPham=${historyItem.id}`
+                    : `/Home/Shop?search=${encodeURIComponent(historyItem.ten)}`;
+                const priceHtml = historyItem.giaBan
+                    ? `<div class="price">
+                         <span class="current-price">${Intl.NumberFormat().format(historyItem.giaBan)} VNĐ</span>
+                         ${historyItem.giaGoc && historyItem.giaGoc !== historyItem.giaBan ? `<span class="original-price">${Intl.NumberFormat().format(historyItem.giaGoc)} VNĐ</span>` : ''}
+                       </div>`
+                    : '';
+                html += `
+                    <div class="history-item" data-index="${index}">
+                        <a href="${linkUrl}" title="${historyItem.ten}">
+                            <span>${historyItem.ten}</span>
+                            ${priceHtml}
+                        </a>
+                        <span class="delete-history-item" data-index="${index}"><i class="fa fa-times"></i></span>
+                    </div>`;
+            });
+            html += '<div class="clear-history">Xóa lịch sử tìm kiếm</div>';
+            $('#headerSearchHistory').html(html).show();
+        }
+
+            // Hàm lưu từ khóa hoặc sản phẩm vào lịch sử
+            function addToHistory(product) {
+                let query, newItem;
+                if (typeof product === 'string') {
+                    query = product;
+                    newItem = { ten: query, id: null };
+                } else {
+                    query = product.ten;
+                    newItem = {
+                        ten: product.ten,
+                        id: product.id || null,
+                        giaBan: product.giaBan || null,
+                        giaGoc: product.giaGoc || null
+                    };
+                }
+                const existingItem = searchHistory.find(item => item.ten === query);
+                if (query && !existingItem) {
+                    searchHistory.unshift(newItem);
+                    searchHistory = searchHistory.slice(0, 5);
+                    localStorage.setItem('searchHistory', JSON.stringify(searchHistory));
+                }
+            }
+
+            // Hàm lấy gợi ý tìm kiếm từ API
+            function fetchSuggestions() {
+                return $.ajax({
+                    url: '/TrangChu/FilterSPHome/2',
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function (response) {
+                        if (response.data && response.data.length > 0) {
+                            const top4Products = response.data
+                                .sort((a, b) => (b.SLBan || 0) - (a.SLBan || 0))
+                                .slice(0, 4);
+                            return top4Products.map(item => ({
+                                ten: item.ten,
+                                anh: item.anh ? `/img/product/${item.anh}` : '/img/butMucTim.jpg',
+                                giaBan: item.giaBan,
+                                giaGoc: item.giaGoc,
+                                id: item.id
+                            }));
+                        }
+                        return [];
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Lỗi khi lấy gợi ý:', error);
+                        return [];
+                    }
+                });
+            }
+
+            // Tìm kiếm thời gian thực
+            var typingTimer;
+            var doneTypingInterval = 300;
+
+            $('#headerSearchInput').on('keyup', function (e) {
+                clearTimeout(typingTimer);
+                var query = $(this).val().trim();
+                $('#headerSearchHistory').hide();
+
+                if (query.length === 0) {
+                    $('#headerSearchResults').empty().hide();
+                    showSearchHistory();
+                    return;
+                }
+
+                typingTimer = setTimeout(function () {
+                    $.ajax({
+                        url: '/TrangChu/Search/' + encodeURIComponent(query),
+                        type: 'GET',
+                        dataType: 'json',
+                        success: function (response) {
+                            var html = '';
+                            if (response.data && response.data.length > 0) {
+                                response.data.forEach(function (item) {
+                                    var imageSrc = item.anh ? `/img/product/${item.anh}` : '/img/butMucTim.jpg';
+                                    var priceHtml = item.giaGoc != null && item.giaGoc !== item.giaBan
+                                        ? `<span style="color: blue; font-weight: 700;">${Intl.NumberFormat().format(item.giaBan)} VNĐ</span>
+                                           <span class="original-price"><del>${Intl.NumberFormat().format(item.giaGoc)} VNĐ</del></span>`
+                                        : `<span style="color: blue; font-weight: 700;">${Intl.NumberFormat().format(item.giaBan)} VNĐ</span>`;
+                                    html += `
+                                        <a href="/Home/ProductDetail?idSanPham=${item.id}" class="product-link" data-product='${JSON.stringify(item)}'>
+                                            <img src="${imageSrc}" alt="${item.ten}" style="width: 70px; height: 80px;" />
+                                            <div>
+                                                <strong>${item.ten}</strong>
+                                                <div style="font-size: 12px;">
+                                                    ${priceHtml}
+                                                </div>
+                                            </div>
+                                        </a>`;
+                                });
+                                $('#headerSearchResults').html(html).show();
+                            } else {
+                                fetchSuggestions().then(suggestions => {
+                                    if (suggestions.length > 0) {
+                                        html = suggestions.map(item => `
+                                            <a href="/Home/ProductDetail?idSanPham=${item.id}" class="product-link" data-product='${JSON.stringify(item)}'>
+                                                <img src="${item.anh}" alt="${item.ten}" style="width: 70px; height: 80px;" />
+                                                <div>
+                                                    <strong>${item.ten}</strong>
+                                                    <div style="font-size: 12px;">
+                                                        ${item.giaGoc != null && item.giaGoc !== item.giaBan
+                                                            ? `<span style="color: blue; font-weight: 700;">${Intl.NumberFormat().format(item.giaBan)} VNĐ</span>
+                                                               <span class="original-price"><del>${Intl.NumberFormat().format(item.giaGoc)} VNĐ</del></span>`
+                                                            : `<span style="color: blue; font-weight: 700;">${Intl.NumberFormat().format(item.giaBan)} VNĐ</span>`}
+                                                    </div>
+                                                </div>
+                                            </a>`).join('');
+                                        $('#headerSearchResults').html(html || '<div style="padding: 10px; color: #777;">Không tìm thấy sản phẩm</div>').show();
+                                    } else {
+                                        $('#headerSearchResults').html('<div style="padding: 10px; color: #777;">Không tìm thấy sản phẩm</div>').show();
+                                    }
+                                });
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            console.error('Lỗi khi tìm kiếm:', error);
+                            $('#headerSearchResults').html('<div style="padding: 10px; color: red;">Lỗi khi tìm kiếm</div>').show();
+                        }
+                    });
+                }, doneTypingInterval);
+            });
+
+            // Lưu lịch sử khi nhấn Enter
+            $('#headerSearchInput').on('keypress', function (e) {
+                if (e.which === 13) {
+                    var query = $(this).val().trim();
+                    if (query.length > 0) {
+                        $.ajax({
+                            url: '/TrangChu/Search/' + encodeURIComponent(query),
+                            type: 'GET',
+                            dataType: 'json',
+                            success: function (response) {
+                                if (response.data && response.data.length > 0) {
+                                    const matchedProduct = response.data.find(item => item.ten.toLowerCase().includes(query.toLowerCase()));
+                                    if (matchedProduct) {
+                                        addToHistory({
+                                            ten: matchedProduct.ten,
+                                            id: matchedProduct.id,
+                                            giaBan: matchedProduct.giaBan,
+                                            giaGoc: matchedProduct.giaGoc
+                                        });
+                                    } else {
+                                        addToHistory(query);
+                                    }
+                                } else {
+                                    addToHistory(query);
+                                }
+                                window.location.href = '/Home/Shop?search=' + encodeURIComponent(query);
+                            },
+                            error: function () {
+                                addToHistory(query);
+                                window.location.href = '/Home/Shop?search=' + encodeURIComponent(query);
+                            }
+                        });
+                    }
+                }
+            });
+
+            // Xử lý click vào sản phẩm
+            $(document).on('click', '.product-link', function (e) {
+                e.preventDefault();
+                const product = JSON.parse($(this).attr('data-product'));
+                const id = $(this).attr('href').split('idSanPham=')[1];
+                addToHistory({
+                    ten: product.ten,
+                    id: product.id,
+                    giaBan: product.giaBan,
+                    giaGoc: product.giaGoc
+                });
+                window.location.href = '/Home/ProductDetail?idSanPham=' + id;
+            });
+
+            // Hiển thị lịch sử tìm kiếm khi focus
+            $('#headerSearchInput').on('focus', function () {
+                var query = $(this).val().trim();
+                $('#headerSearchResults').hide();
+                showSearchHistory(query);
+            });
+
+            // Xử lý xóa lịch sử
+            $(document).on('click', '.clear-history', function () {
+                searchHistory = [];
+                localStorage.removeItem('searchHistory');
+                $('#headerSearchHistory').hide();
+            });
+
+            $(document).on('click', '.delete-history-item', function () {
+                const index = $(this).data('index');
+                searchHistory.splice(index, 1);
+                localStorage.setItem('searchHistory', JSON.stringify(searchHistory));
+                showSearchHistory();
+            });
+
+            // Ẩn dropdown khi click ra ngoài
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('#headerSearchInput, #headerSearchResults, #headerSearchHistory').length) {
+                    $('#headerSearchResults').hide();
+                    $('#headerSearchHistory').hide();
+                }
+            });
+
+            // Chuyển hướng và lưu lịch sử khi nhấn nút tìm kiếm
+            $('#headerSearchBtn').on('click', function () {
+                var query = $('#headerSearchInput').val().trim();
+                if (query.length > 0) {
+                    $.ajax({
+                        url: '/TrangChu/Search/' + encodeURIComponent(query),
+                        type: 'GET',
+                        dataType: 'json',
+                        success: function (response) {
+                            if (response.data && response.data.length > 0) {
+                                const matchedProduct = response.data.find(item => item.ten.toLowerCase().includes(query.toLowerCase()));
+                                if (matchedProduct) {
+                                    addToHistory({
+                                        ten: matchedProduct.ten,
+                                        id: matchedProduct.id,
+                                        giaBan: matchedProduct.giaBan,
+                                        giaGoc: matchedProduct.giaGoc
+                                    });
+                                } else {
+                                    addToHistory(query);
+                                }
+                            } else {
+                                addToHistory(query);
+                            }
+                            window.location.href = '/Home/Shop?search=' + encodeURIComponent(query);
+                        },
+                        error: function () {
+                            addToHistory(query);
+                            window.location.href = '/Home/Shop?search=' + encodeURIComponent(query);
+                        }
+                    });
+                }
+            });
+
+            // Hàm hiển thị chi tiết sản phẩm
+            function showSPDetail(idsp) {
+                $("#sanphambody").load("/TrangChu/ShowSPDetail/" + idsp);
+                $("#sanpham").modal("show");
+            }
+        });
+    </script>
+
+    <script src="~/js/jquery.nicescroll.min.js"></script>
+    <script src="~/Admin/js/jquery.twbsPagination.min.js"></script>
+    <script src="~/js/jquery.magnific-popup.min.js"></script>
+    <script src="~/js/jquery.countdown.min.js"></script>
+    <script src="~/js/jquery.slicknav.js"></script>
+    <script src="~/js/mixitup.min.js"></script>
+    <script src="~/js/owl.carousel.min.js"></script>
+    <script src="~/js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.0.2/js/toastr.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

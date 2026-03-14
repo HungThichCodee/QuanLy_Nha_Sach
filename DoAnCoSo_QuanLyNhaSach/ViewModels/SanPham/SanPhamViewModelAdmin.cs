@@ -1,0 +1,18 @@
+﻿namespace DoAnCoSo_QuanLyNhaSach.ViewModels.SanPham
+{
+    public class SanPhamViewModelAdmin
+    {
+        public Guid ID { get; set; }
+        public string Ten { get; set; }
+        public string Ma { get; set; }
+        public string? Anh { get; set; }
+        public int GiaBan { get; set; }
+        public int GiaGoc { get; set; }
+        public int SoLuong { get; set; }
+        public string TacGia { get; set; }
+        public string? LoaiSPCha { get; set; }
+        public string? LoaiSPCon { get; set; }
+        public int TrangThai { get; set; }
+        public Guid? IDKhuyenMai { get; set; }
+    }
+}

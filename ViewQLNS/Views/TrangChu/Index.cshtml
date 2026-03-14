@@ -1,0 +1,999 @@
+﻿@using DoAnCoSo_QuanLyNhaSach.ViewModels.SanPham;
+@using DoAnCoSo_QuanLyNhaSach.Models;
+@using DoAnCoSo_QuanLyNhaSach.ViewModels;
+@{
+    ViewData["Title"] = "Trang Chủ - Nhà Sách HHD";
+    Layout = "_Layout";
+}
+
+<!-- Hero Banner Section Begin -->
+<section class="hero-banner">
+    <div class="banner-container container">
+        <!-- BANNER TRÁI: Carousel -->
+        <div class="banner-left">
+            <div id="leftCarousel" class="carousel slide h-100" data-bs-ride="carousel">
+                <div class="carousel-inner h-100">
+                    <!-- Slide 1 -->
+                    <div class="carousel-item active h-100">
+                        <a href="/Home/Shop">
+                            <img src="/img/banner/banner1.webp" class="d-block w-100 h-100 banner-img" alt="Banner 1" loading="lazy">
+                        </a>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-item h-100">
+                        <a href="/Home/Shop">
+                            <img src="/img/banner/banner2.webp" class="d-block w-100 h-100 banner-img" alt="Banner 2" loading="lazy">
+                        </a>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-item h-100">
+                        <a href="/Home/Shop">
+                            <img src="/img/banner/banner3.webp" class="d-block w-100 h-100 banner-img" alt="Banner 3" loading="lazy">
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Điều khiển trái/phải -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#leftCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#leftCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- BANNER PHẢI -->
+        <div class="banner-right">
+            <div class="banner-box">
+                <a href="/Home/Shop">
+                    <img src="/img/banner/bannerphai1.webp" alt="ShopeePay" loading="lazy">
+                </a>
+            </div>
+            <div class="banner-box">
+                <a href="/Home/Shop">
+                    <img src="/img/banner/bannerphai2.webp" alt="VPBank" loading="lazy">
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Hero Banner Section End -->
+<!-- Promotion Section Begin -->
+<section class="promotion spad py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 d-flex justify-content-between align-items-center mb-4">
+                <h2 style="font-family: 'Nunito Sans', sans-serif; font-weight: 700; color: #222;">
+                    Sản Phẩm Khuyến Mãi
+                    <span id="promotionCountdown" style="margin-left: 10px; font-weight: 400; color: #ff4444;" style="display: none;">
+                        Kết thúc trong: <span class="countdown-time">00:00:00</span>
+                    </span>
+                </h2>
+                <a href="javascript:void(0);" class="view-all-btn view-all-promotion" style="font-family: 'Nunito Sans', sans-serif; font-weight: 600; font-size: 16px; color: #f7941d; text-decoration: none;">Xem tất cả <i class="fa fa-arrow-right"></i></a>
+            </div>
+        </div>
+        <div class="row promotion__filter">
+            <!-- Sản phẩm khuyến mãi sẽ được thêm động bởi JavaScript -->
+        </div>
+    </div>
+</section>
+<!-- Promotion Section End -->
+<!-- Category Section Begin -->
+<section class="category-section py-5">
+    <div class="container">
+        <div class="category-wrapper p-4">
+            <div class="section-heading mb-4">
+                <h2><i class="fa fa-th-large me-2"></i>Danh Mục Sản Phẩm</h2>
+            </div>
+            <div class="row justify-content-center" id="category-container">
+                <!-- Danh mục sẽ được thêm động -->
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Category Section End -->
+<!-- Category Products Section Begin -->
+<section class="category-products-section py-5" style="display: none;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 d-flex justify-content-between align-items-center mb-4">
+                <h2 id="category-products-title" style="font-family: 'Nunito Sans', sans-serif; font-weight: 700; color: #222;">Sản Phẩm Loại Theo Danh Mục</h2>
+                <a href="javascript:void(0);" class="view-all-btn view-all-category-products" style="font-family: 'Nunito Sans', sans-serif; font-weight: 600; font-size: 16px; color: #f7941d; text-decoration: none;">Xem tất cả <i class="fa fa-arrow-right"></i></a>
+            </div>
+        </div>
+        <div class="row category-products__filter">
+            <!-- Sản phẩm theo danh mục sẽ được thêm động bởi JavaScript -->
+        </div>
+    </div>
+</section>
+<!-- Category Products Section End -->
+<!-- Product Section Begin -->
+<section class="product spad py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 d-flex justify-content-between align-items-center mb-4">
+                <ul class="filter__controls list-unstyled d-flex justify-content-center">
+                    <li class="active px-3 py-2 mx-2" data-filter="*" onclick="FilterSPHome(2)">Bán chạy nhất</li>
+                    <li class="px-3 py-2 mx-2" data-filter=".new-arrivals" onclick="FilterSPHome(1)">Sản phẩm mới</li>
+                    <li class="px-3 py-2 mx-2" data-filter=".hot-sales" onclick="FilterSPHome(3)">Đánh giá cao</li>
+                </ul>
+                <a href="javascript:void(0);" class="view-all-btn view-all-product" style="font-family: 'Nunito Sans', sans-serif; font-weight: 600; font-size: 16px; color: #f7941d; text-decoration: none;">Xem tất cả <i class="fa fa-arrow-right"></i></a>
+            </div>
+        </div>
+        <div class="row product__filter">
+            <!-- Sản phẩm sẽ được thêm động bởi JavaScript -->
+        </div>
+    </div>
+</section>
+<!-- Product Section End -->
+@section Scripts {
+    <style>
+
+
+
+        /* Hero Banner Styles */
+        .hero-banner {
+            height: 320px;
+            padding: 0;
+            overflow: hidden;
+            background: #fff;
+            margin-bottom: 10px;
+        }
+
+        .banner-container {
+            display: flex;
+            gap: 8px;
+            height: 100%;
+        }
+
+        .banner-left {
+            flex: 2;
+            height: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+            .banner-left img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 10px;
+                display: block;
+            }
+
+        .banner-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* 👈 KHÔNG để khoảng trắng */
+            gap: 6px;
+            height: 100%;
+        }
+
+        .banner-box {
+            flex: 1;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+            .banner-box img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 10px;
+                display: block;
+            }
+
+
+        /*banner end*/
+
+        /* Category Section Styles */
+
+
+        .category-wrapper {
+            background-color: #fffaf3;
+            border: 1px solid #ffe0b2;
+            border-radius: 14px;
+            padding: 15px 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            margin-bottom: 30px;
+        }
+
+        .section-heading {
+            background: linear-gradient(90deg, #fff3e0, #ffcc80);
+            padding: 16px 28px;
+            border-radius: 12px;
+            font-family: 'Nunito Sans', sans-serif;
+            font-weight: 800;
+            color: #d96d00;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            text-transform: uppercase;
+            border-left: 6px solid #f7941d;
+            letter-spacing: 0.3px;
+        }
+
+            .section-heading h2 {
+                margin: 0;
+                font-size: 22px;
+                color: inherit;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .section-heading i {
+                font-size: 24px;
+                color: inherit;
+            }
+
+        .category-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 80px;
+            padding: 8px;
+            width: 100%;
+            background-color: #ffffff;
+            border: 1px solid #ffd8ab;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: 0.2s ease-in-out;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            text-align: center;
+        }
+
+            .category-item h5 {
+                margin: 0;
+                font-size: 15px;
+                font-weight: 600;
+                color: #333;
+                line-height: 1.3;
+                word-break: break-word;
+                white-space: normal;
+            }
+
+            .category-item:hover {
+                background-color: #fff2df;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+                transform: translateY(-2px);
+            }
+
+                .category-item:hover h5 {
+                    color: #f7941d;
+                }
+
+        /* Category Products Section Styles */
+        .category-products-section {
+            background: #f5f5f5;
+            border-top: 4px solid #e57373; /* Tăng độ dày viền trên */
+            margin-bottom: 20px; /* Thêm khoảng cách dưới section */
+            border-radius: 12px;
+        }
+
+        .category-products__filter {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+            .category-products__filter .col-lg-3 {
+                padding: 0 8px;
+            }
+
+                .category-products__filter .col-lg-3:nth-child(n+5) {
+                    display: none;
+                }
+
+        /* Promotion Section Styles */
+        .promotion {
+            background: linear-gradient(135deg, #ffebee, #ffcdd2); /* Màu đỏ nhạt cho nền */
+            border-top: 4px solid #f44336; /* Viền đỏ đậm */
+            margin-bottom: 20px; /* Thêm khoảng cách dưới section */
+            border-radius: 12px;
+        }
+
+        .countdown-time {
+            font-weight: 700;
+            color: #ff4444;
+        }
+
+        .promotion .col-lg-12 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .promotion h2 {
+            font-family: 'Nunito Sans', sans-serif;
+            font-weight: 700;
+            color: #d32f2f; /* Màu đỏ đậm cho tiêu đề */
+            margin: 0;
+        }
+
+        .promotion__filter {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+            .promotion__filter .col-lg-3 {
+                padding: 0 8px;
+            }
+
+                .promotion__filter .col-lg-3:nth-child(n+5) {
+                    display: none;
+                }
+
+        /* Product Section Styles */
+        .product {
+            background: #e8f5e9;
+            border-top: 4px solid #81c784; /* Tăng độ dày viền trên */
+            margin-bottom: 20px; /* Thêm khoảng cách dưới section */
+            border-radius: 12px;
+        }
+
+        .product__filter {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+            .product__filter .col-lg-3 {
+                padding: 0 8px;
+            }
+
+                .product__filter .col-lg-3:nth-child(n+5) {
+                    display: none;
+                }
+
+        /* Filter Controls */
+        .filter__controls li {
+            font-family: 'Nunito Sans', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: #222;
+            cursor: pointer;
+            transition: color 0.3s ease, background-color 0.3s ease, transform 0.2s ease;
+            border-radius: 8px;
+            padding: 10px 20px;
+            border: 1px solid #ddd;
+        }
+
+            .filter__controls li.active,
+            .filter__controls li:hover {
+                color: #e67e22;
+                background-color: #ffe0b2;
+                transform: scale(1.05);
+                border-color: #e67e22;
+            }
+
+        /* Product Item Styles (Shared across sections) */
+        .product__item {
+            background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin: 15px 0;
+        }
+
+            .product__item:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            }
+
+        .product__item__pic {
+            position: relative;
+            height: 220px;
+            background-size: contain !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            border-bottom: 1px solid #eee;
+        }
+
+            .product__item__pic .label {
+                position: absolute;
+                top: 12px;
+                left: 12px;
+                background: linear-gradient(45deg, #f44336, #d32f2f);
+                color: white;
+                padding: 6px 12px;
+                font-size: 14px;
+                font-weight: 700;
+                border-radius: 6px;
+                text-transform: uppercase;
+            }
+
+        .product__hover {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            list-style: none;
+            padding: 0;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .product__item:hover .product__hover {
+            opacity: 1;
+        }
+
+        .product__hover li {
+            margin-bottom: 8px;
+        }
+
+            .product__hover li a {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                background: linear-gradient(45deg, #f7941d, #e07c00);
+                border-radius: 50%;
+                color: white;
+                transition: transform 0.3s ease, background 0.3s ease;
+            }
+
+                .product__hover li a:hover {
+                    transform: scale(1.1);
+                    background: #d97f00;
+                }
+
+        .product__item__text {
+            padding: 20px;
+            text-align: center;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+            .product__item__text h6 {
+                font-family: 'Nunito Sans', sans-serif;
+                font-weight: 700;
+                font-size: 18px;
+                color: #222;
+                margin-bottom: 20px;
+                min-height: 50px;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .product__item__text .add-cart {
+                display: inline-block;
+                padding: 10px 20px;
+                background: linear-gradient(45deg, #f7941d, #e07c00);
+                color: white;
+                font-weight: 700;
+                font-size: 15px;
+                border-radius: 25px;
+                margin: 10px 0;
+                box-shadow: 0 4px 10px rgba(247, 148, 29, 0.3);
+                text-decoration: none;
+                transition: transform 0.3s ease, background 0.3s ease;
+            }
+
+                .product__item__text .add-cart:hover {
+                    transform: translateY(-2px);
+                    background: linear-gradient(45deg, #d97f00, #c26b00);
+                }
+
+        .stars-outer {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .stars-inner {
+            position: absolute;
+            top: 0;
+            left: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+        }
+
+        .stars-outer::before {
+            content: "\f005 \f005 \f005 \f005 \f005";
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            font-size: 16px;
+            color: #ddd;
+        }
+
+        .stars-inner::before {
+            content: "\f005 \f005 \f005 \f005 \f005";
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            color: #f7941d;
+            font-size: 16px;
+            transition: width 0.3s ease;
+        }
+
+        .price-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+            .price-container h5 {
+                font-family: 'Nunito Sans', sans-serif;
+                font-weight: 800;
+                font-size: 20px;
+                color: #f44336;
+                margin: 0;
+            }
+
+            .price-container span {
+                font-size: 14px;
+                color: #666;
+                text-decoration: line-through;
+                margin-left: 10px;
+            }
+
+        .view-all-btn {
+            font-family: 'Nunito Sans', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            color: #f7941d;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+            .view-all-btn:hover {
+                color: #d97f00;
+                text-decoration: underline;
+            }
+
+        /* Responsive Adjustments */
+        @@media screen and (max-width: 991.98px) {
+            .promotion__filter .col-lg-3, .product__filter .col-lg-3, .category-products__filter .col-lg-3 {
+                flex: 0 0 50%;
+                max-width: 50%;
+                padding: 0 6px;
+                display: block !important;
+            }
+
+            .product__item__pic {
+                height: 180px;
+            }
+
+            .product__item__text h6 {
+                font-size: 16px;
+                min-height: 44px;
+            }
+
+            .product__item__text h5 {
+                font-size: 18px;
+            }
+
+            .product__item {
+                min-height: 350px;
+                margin: 10px 0;
+            }
+        }
+
+        @@media screen and (max-width: 575.98px) {
+            .promotion__filter .col-lg-3, .product__filter .col-lg-3, .category-products__filter .col-lg-3 {
+                flex: 0 0 100%;
+                max-width: 100%;
+                display: block !important;
+            }
+        }</style>
+
+    <script>
+        $(document).ready(function () {
+            FilterSPHome(2);
+            FilterPromotion();
+            $(".view-all-promotion").on("click", togglePromotionProducts);
+            $(".view-all-product").on("click", toggleProductItems);
+            $(".view-all-category-products").on("click", toggleCategoryProducts);
+            loadCategories();
+            loadPromotions(); // Gọi hàm load khuyến mãi để kích hoạt đếm ngược
+        });
+
+        const starsTotal = 5;
+        let isPromotionExpanded = false;
+        let isProductExpanded = false;
+        let isCategoryProductsExpanded = false;
+
+        function getRatings(id, ratings) {
+            const starPercentage = (ratings / starsTotal) * 100;
+            const starPercentageRounded = `${Math.round(starPercentage / 10) * 10}%`;
+            $(`.${id} .stars-inner`).css('width', starPercentageRounded);
+        }
+
+        function addCart(idctsp) {
+            $.ajax({
+                async: true,
+                type: 'POST',
+                dataType: "json",
+                data: { id: idctsp },
+                url: '/Cart/AddToCart',
+                success: function (response) {
+                    if (response.success == true) {
+                        toastr.success(response.message, 'Success Alert', { timeOut: 300 });
+                    } else {
+                        toastr.error(response.message, 'Error Alert', { timeOut: 300 });
+                    }
+                },
+                error: function (response) {
+                    console.log(response);
+                    toastr.error(response.message, 'Error Alert', { timeOut: 300 });
+                }
+            });
+            $.ajax({
+                async: true,
+                type: 'POST',
+                dataType: "json",
+                data: { sl: 1 },
+                url: '/Home/TongSoLuong',
+                success: function (response) {
+                    if (response.success == true) {
+                        $('#tongsoluong').text(response.sl);
+                    }
+                },
+                error: function (response) {
+                    console.log(response);
+                }
+            });
+        }
+
+        function FilterSPHome(index) {
+            $.ajax({
+                type: "GET",
+                url: "/TrangChu/FilterSPHome/" + index,
+                dataType: 'json',
+                success: function (response) {
+                    $(".product__filter").empty();
+                    let count = 0;
+                    for (let i = 0; i < response.data.length; i++) {
+                        const item = response.data[i];
+                        const id = item.id.substring(0, 8);
+                        const khuyenMaiHTML = item.khuyenMai === null ? '' :
+                            item.khuyenMai <= 100 ? `<span class="label">-${item.khuyenMai}%</span>` :
+                            `<span class="label">-${item.khuyenMai.toLocaleString()}VND</span>`;
+                        const priceHTML = item.giaBan !== item.giaGoc ?
+                            `<div class="price-container"><h5>${item.giaBan.toLocaleString()} VND</h5><span><del>${item.giaGoc.toLocaleString()} VND</del></span></div>` :
+                            `<div class="price-container"><h5>${item.giaBan.toLocaleString()} VND</h5></div>`;
+                        const productHTML = `
+                            <div class="col-lg-3 col-md-6 col-sm-6 mix new-arrivals">
+                                <div class="product__item sale ${id}">
+                                   <a href="/Home/ProductDetail?idSanPham=${item.id}">
+                                                <div class="product__item__pic" style="background-image: url('/img/product/${item.anh || 'default.jpg'}');">
+                                                    ${khuyenMaiHTML}
+
+                                                </div>
+                                            </a>
+                                    <div class="product__item__text">
+                                        <h6>${item.ten}</h6>
+                                        <a onclick="addCart('${item.idCTSP}')" class="add-cart">+ Thêm vào giỏ hàng</a>
+                                        <div class="stars-outer"><div class="stars-inner"></div><span class="number-rating"></span></div>
+                                        ${priceHTML}
+                                    </div>
+                                </div>
+                            </div>`;
+                        $(".product__filter").append(productHTML);
+                        getRatings(id, item.soSao);
+                        count++;
+                    }
+                    console.log("Số sản phẩm trong product section: ", count);
+                    if (count === 0) {
+                        $(".product__filter").append('<div style="padding: 20px; color: #777;">Không có sản phẩm</div>');
+                        $(".view-all-product").hide();
+                    } else {
+                        $(".view-all-product").show();
+                    }
+                },
+                error: function (response) {
+                    console.log("Lỗi tải sản phẩm: ", response);
+                    $(".product__filter").html('<div style="padding: 20px; color: red;">Lỗi khi tải sản phẩm</div>');
+                    $(".view-all-product").hide();
+                }
+            });
+        }
+
+        function FilterPromotion() {
+            $.ajax({
+                type: "GET",
+                url: "/TrangChu/FilterSPHome/1",
+                dataType: 'json',
+                success: function (response) {
+                    $(".promotion__filter").empty();
+                    let count = 0;
+                    for (let i = 0; i < response.data.length; i++) {
+                        const item = response.data[i];
+                        if (item.khuyenMai !== null && item.khuyenMai > 0) {
+                            const id = item.id.substring(0, 8);
+                            const khuyenMaiHTML = item.khuyenMai <= 100 ? `<span class="label">-${item.khuyenMai}%</span>` :
+                                `<span class="label">-${item.khuyenMai.toLocaleString()}VND</span>`;
+                            const priceHTML = item.giaBan !== item.giaGoc ?
+                                `<div class="price-container"><h5>${item.giaBan.toLocaleString()} VND</h5><span><del>${item.giaGoc.toLocaleString()} VND</del></span></div>` :
+                                `<div class="price-container"><h5>${item.giaBan.toLocaleString()} VND</h5></div>`;
+                            const productHTML = `
+                                <div class="col-lg-3 col-md-6 col-sm-6">
+                                    <div class="product__item sale ${id}">
+                                        <a href="/Home/ProductDetail?idSanPham=${item.id}">
+                                                <div class="product__item__pic" style="background-image: url('/img/product/${item.anh || 'default.jpg'}');">
+                                                    ${khuyenMaiHTML}
+
+                                                </div>
+                                            </a>
+                                        <div class="product__item__text">
+                                            <h6>${item.ten}</h6>
+                                            <a onclick="addCart('${item.idCTSP}')" class="add-cart">+ Thêm vào giỏ hàng</a>
+                                            <div class="stars-outer"><div class="stars-inner"></div><span class="number-rating"></span></div>
+                                            ${priceHTML}
+                                        </div>
+                                    </div>
+                                </div>`;
+                            $(".promotion__filter").append(productHTML);
+                            getRatings(id, item.soSao);
+                            count++;
+                        }
+                    }
+                    console.log("Số sản phẩm khuyến mãi: ", count);
+                    if (count === 0) {
+                        $(".promotion__filter").append('<div style="padding: 20px; color: #777;">Không có sản phẩm khuyến mãi</div>');
+                        $(".view-all-promotion").hide();
+                    } else {
+                        $(".view-all-promotion").show();
+                    }
+                },
+                error: function (response) {
+                    console.log("Lỗi tải sản phẩm khuyến mãi: ", response);
+                    $(".promotion__filter").html('<div style="padding: 20px; color: red;">Lỗi khi tải sản phẩm khuyến mãi</div>');
+                    $(".view-all-promotion").hide();
+                }
+            });
+        }
+
+        function togglePromotionProducts() {
+            const hiddenItems = $(".promotion__filter .col-lg-3:nth-child(n+5)");
+            console.log("Hidden promotion items count:", hiddenItems.length);
+            if (hiddenItems.length === 0) {
+                console.log("No hidden promotion items to show");
+                return;
+            }
+            if (isPromotionExpanded) {
+                hiddenItems.css("display", "none");
+                $(".view-all-promotion").html('Xem tất cả <i class="fa fa-arrow-right"></i>');
+                isPromotionExpanded = false;
+            } else {
+                $(".promotion__filter .col-lg-3").css("display", "block");
+                $(".view-all-promotion").html('Thu gọn <i class="fa fa-arrow-up"></i>');
+                isPromotionExpanded = true;
+            }
+        }
+
+        function toggleProductItems() {
+            const hiddenItems = $(".product__filter .col-lg-3:nth-child(n+5)");
+            console.log("Hidden product items count:", hiddenItems.length);
+            if (hiddenItems.length === 0) {
+                console.log("No hidden product items to show");
+                return;
+            }
+            if (isProductExpanded) {
+                hiddenItems.css("display", "none");
+                $(".view-all-product").html('Xem tất cả <i class="fa fa-arrow-right"></i>');
+                isProductExpanded = false;
+            } else {
+                $(".product__filter .col-lg-3").css("display", "block");
+                $(".view-all-product").html('Thu gọn <i class="fa fa-arrow-up"></i>');
+                isProductExpanded = true;
+            }
+        }
+
+        function toggleCategoryProducts() {
+            const hiddenItems = $(".category-products__filter .col-lg-3:nth-child(n+5)");
+            console.log("Số sản phẩm danh mục ẩn: ", hiddenItems.length);
+            if (hiddenItems.length === 0) {
+                console.log("Không có sản phẩm danh mục ẩn để hiển thị");
+                return;
+            }
+            if (isCategoryProductsExpanded) {
+                hiddenItems.css("display", "none");
+                $(".view-all-category-products").html('Xem tất cả <i class="fa fa-arrow-right"></i>');
+                isCategoryProductsExpanded = false;
+            } else {
+                $(".category-products__filter .col-lg-3").css("display", "block");
+                $(".view-all-category-products").html('Thu gọn <i class="fa fa-arrow-up"></i>');
+                isCategoryProductsExpanded = true;
+            }
+        }
+
+        function loadCategories() {
+            $.ajax({
+                type: "GET",
+                url: "https://localhost:7270/api/LoaiSP/getAll",
+                dataType: "json",
+                success: function (response) {
+                    console.log("Dữ liệu đầy đủ từ API LoaiSP:", response);
+                    $("#category-container").empty();
+                    var parentCategories = response.filter(function (item) {
+                        return item.idLoaiSPCha == null && item.trangThai == 1;
+                    }).slice(0, 10);
+
+                    if (parentCategories.length > 0) {
+                        $.each(parentCategories, function (index, item) {
+                            var categoryHtml = `
+                                <div class="col-lg-1 col-md-2 col-4 mb-3">
+                                    <a href="javascript:void(0);" class="category-item" data-id="${item.id}" data-name="${item.ten}">
+                                        <h5>${item.ten}</h5>
+                                    </a>
+                                    <div id="category-products-${item.id}" class="category-products" style="display: none;">
+                                        <!-- Các sản phẩm sẽ được hiển thị ở đây -->
+                                    </div>
+                                </div>`;
+                            $("#category-container").append(categoryHtml);
+                        });
+
+                        $(".category-item").on("click", function () {
+                            const categoryId = $(this).data("id");
+                            const categoryName = $(this).data("name");
+                            console.log(`Danh mục được bấm: ID=${categoryId}, Tên=${categoryName}`);
+
+                            const categoryProducts = $(`#category-products-${categoryId}`);
+
+                            if (categoryProducts.is(":visible")) {
+                                categoryProducts.hide();
+                            } else {
+                                FilterProductsByCategory(categoryId, categoryName);
+                                categoryProducts.show();
+                            }
+                        });
+                    } else {
+                        $("#category-container").append('<div class="col-lg-12 text-center"><p style="color: #777;">Không có danh mục sản phẩm nào.</p></div>');
+                    }
+                },
+                error: function (xhr) {
+                    console.log("Lỗi khi gọi API LoaiSP:", xhr);
+                    $("#category-container").html('<div class="col-lg-12 text-center"><p style="color: #777;">Lỗi khi tải danh mục sản phẩm.</p></div>');
+                }
+            });
+        }
+
+        function FilterProductsByCategory(categoryId, categoryName) {
+            console.log("Bắt đầu FilterProductsByCategory với categoryId:", categoryId, "categoryName:", categoryName);
+            $(".category-products-section").show();
+            $("#category-products-title").text(`Loại Sản Phẩm : ${categoryName}`);
+
+            $.ajax({
+                type: "GET",
+                url: "/TrangChu/FilterSPDanhMucCha/" + categoryId,
+                dataType: "json",
+                beforeSend: function() { console.log("Gửi yêu cầu AJAX đến /TrangChu/FilterSPDanhMucCha..."); },
+                success: function (response) {
+                    console.log("Phản hồi từ API:", response);
+                    $(".category-products__filter").empty();
+                    let count = 0;
+                    if (response.data && response.data.length > 0) {
+                        for (let i = 0; i < response.data.length; i++) {
+                            const item = response.data[i];
+                            const id = item.id ? item.id.substring(0, 8) : "no-id";
+                            const khuyenMaiHTML = item.khuyenMai === null || item.khuyenMai === undefined ? '' :
+                                item.khuyenMai <= 100 ? `<span class="label">-${item.khuyenMai}%</span>` :
+                                `<span class="label">-${item.khuyenMai.toLocaleString()}VND</span>`;
+                            const priceHTML = item.giaBan !== item.giaGoc && item.giaGoc !== null ?
+                                `<div class="price-container"><h5>${item.giaBan.toLocaleString()} VND</h5><span><del>${item.giaGoc.toLocaleString()} VND</del></span></div>` :
+                                `<div class="price-container"><h5>${item.giaBan.toLocaleString()} VND</h5></div>`;
+
+                            const productHTML = `
+                                <div class="col-lg-3 col-md-6 col-sm-6">
+                                    <div class="product__item sale ${id}">
+                                            <a href="/Home/ProductDetail?idSanPham=${item.id}">
+                                                <div class="product__item__pic" style="background-image: url('/img/product/${item.anh || 'default.jpg'}');">
+                                                    ${khuyenMaiHTML}
+
+                                                </div>
+                                            </a>
+                                        <div class="product__item__text">
+                                            <h6>${item.ten || 'Tên không xác định'}</h6>
+                                            <a onclick="addCart('${item.idCTSP || ''}')" class="add-cart">+ Thêm vào giỏ hàng</a>
+                                            <div class="stars-outer"><div class="stars-inner"></div><span class="number-rating"></span></div>
+                                            ${priceHTML}
+                                        </div>
+                                    </div>
+                                </div>`;
+                            $(".category-products__filter").append(productHTML);
+                            getRatings(id, item.soSao || 0);
+                            count++;
+                        }
+                        console.log("Số sản phẩm trong category section: ", count);
+                        if (count > 4) {
+                            $(".view-all-category-products").show();
+                        } else {
+                            $(".view-all-category-products").hide();
+                        }
+                    } else {
+                        $(".category-products__filter").append('<div style="padding: 20px; color: #777;">Không có sản phẩm trong danh mục này</div>');
+                        $(".view-all-category-products").hide();
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.log("Lỗi AJAX:", status, error);
+                    console.log("Chi tiết lỗi:", xhr.responseText);
+                    $(".category-products__filter").html('<div style="padding: 20px; color: red;">Lỗi khi tải sản phẩm danh mục</div>');
+                    $(".view-all-category-products").hide();
+                },
+                complete: function() { console.log("Hoàn thành yêu cầu AJAX."); }
+            });
+        }
+
+        // Hàm gọi API để lấy danh sách khuyến mãi và xử lý đếm ngược
+        function loadPromotions() {
+            $.ajax({
+                url: "https://localhost:7270/api/KhuyenMai/GetNgayApDungVaKetThuc", // Sử dụng URL từ dữ liệu bạn cung cấp
+                type: "GET",
+                dataType: "json",
+                success: function (response) {
+                    console.log("Dữ liệu khuyến mãi từ API:", response);
+                    if (response && response.length > 0) {
+                        // Lấy ngày kết thúc sớm nhất
+                        const earliestEndDate = new Date(Math.min(...response.map(item => new Date(item.ngayKetThuc))));
+                        const now = new Date(); // 09:06 AM +07, 11/06/2025
+                        console.log("Thời gian hiện tại:", now);
+                        console.log("Thời gian kết thúc sớm nhất:", earliestEndDate);
+                        if (earliestEndDate > now) {
+                            $("#promotionCountdown").show(); // Hiển thị countdown
+                            startCountdown(earliestEndDate, "promotionCountdown .countdown-time");
+                        } else {
+                            $("#promotionCountdown").hide(); // Ẩn nếu thời gian đã hết
+                            $("#promotionCountdown .countdown-time").text("00:00:00");
+                            $("#promotionCountdown").append(" <span style='color: red;'>Đã kết thúc</span>");
+                        }
+                    } else {
+                        $("#promotionCountdown").hide(); // Ẩn nếu không có khuyến mãi
+                        $("#promotionCountdown .countdown-time").text("");
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.log("Lỗi khi gọi API khuyến mãi: ", error);
+                    $("#promotionCountdown").hide();
+                    $(".promotion__filter").html('<div style="padding: 20px; color: red;">Lỗi khi tải sản phẩm khuyến mãi</div>');
+                    $(".view-all-promotion").hide();
+                }
+            });
+        }
+
+        // Hàm đếm ngược
+               function startCountdown(endDate, elementId) {
+            const countdownElement = document.querySelector(`#${elementId}`);
+            if (!countdownElement) return;
+
+            const countdown = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = endDate - now;
+                if (distance <= 0) {
+                    clearInterval(countdown);
+                    countdownElement.textContent = "00:00:00";
+                    countdownElement.parentElement.innerHTML += " <span style='color: red;'>Đã kết thúc</span>";
+                    return;
+                }
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                if (days > 0) {
+                    countdownElement.textContent = `${days} ngày ${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                } else {
+                    countdownElement.textContent = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                }
+            }, 1000);
+        }
+    </script>
+    }

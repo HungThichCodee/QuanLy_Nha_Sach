@@ -1,0 +1,6 @@
+@DoAnCoSo_QuanLyNhaSach_HostAddress = http://localhost:5274
+
+GET {{DoAnCoSo_QuanLyNhaSach_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

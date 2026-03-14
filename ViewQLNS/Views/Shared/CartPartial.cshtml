@@ -1,0 +1,26 @@
+﻿﻿@using DoAnCoSo_QuanLyNhaSach.ViewModels.Account
+@using Newtonsoft.Json
+
+@*
+    For more information on enabling MVC for empty projects, visit http://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    var loginInfor = new LoginViewModel();
+    string? session = Context.Session.GetString("LoginInfor");
+    bool isLoggedIn = false;
+    if (session != null)
+    {
+        loginInfor = JsonConvert.DeserializeObject<LoginViewModel>(session);
+        isLoggedIn = true;
+    }
+    string? count = isLoggedIn ? TempData.Peek("SoLuong") as string : null;
+}
+<a href="@Url.Action("ShoppingCart","Cart")">
+    <i class="fas fa-shopping-cart text-black" style="color:black"></i>
+    <div class="badge ">
+        @if (isLoggedIn)
+        {
+            <div id="tongsoluong" style="color:black"> @count</div>
+        }
+    </div>
+</a>

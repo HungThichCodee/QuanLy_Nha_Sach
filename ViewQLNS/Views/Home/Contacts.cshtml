@@ -1,0 +1,291 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+<style>
+    /* Contact Section */
+    .contact.spad {
+        padding: 80px 0;
+        background-color: #f8f9fa;
+    }
+
+    .section-title span {
+        color: #007bff;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .section-title h2 {
+        font-size: 36px;
+        color: #333;
+        margin: 10px 0;
+    }
+
+    .section-title p {
+        color: #666;
+        font-size: 16px;
+        max-width: 500px;
+    }
+
+    .contact-info {
+        list-style: none;
+        padding: 0;
+        margin-top: 30px;
+    }
+
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-info i {
+            font-size: 24px;
+            color: #007bff;
+            margin-right: 15px;
+        }
+
+        .contact-info h5 {
+            margin: 0;
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .contact-info p {
+            margin: 5px 0 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+            .contact-info p a {
+                color: #666;
+                text-decoration: none;
+            }
+
+                .contact-info p a:hover {
+                    color: #007bff;
+                }
+
+    .social-icons {
+        margin-top: 30px;
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+    }
+
+        .social-icons a {
+            font-size: 20px;
+            color: #007bff;
+            transition: color 0.3s;
+        }
+
+            .social-icons a:hover {
+                color: #0056b3;
+            }
+
+    .contact__form {
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+        .contact__form h2 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .contact__form input,
+        .contact__form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .contact__form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+    .site-btn {
+        background: #007bff;
+        color: #fff;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.3s;
+        width: 100%;
+    }
+
+        .site-btn:hover {
+            background: #0056b3;
+        }
+
+    .map {
+        width: 100%;
+        margin-bottom: 40px;
+    }
+
+        .map iframe {
+            width: 100%;
+            height: 450px;
+            border: 0;
+        }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .contact__text, .contact__form
+
+    {
+        padding: 20px;
+    }
+
+    .section-title h2 {
+        font-size: 28px;
+    }
+
+    .contact__form input,
+    .contact__form textarea {
+        margin-bottom: 10px;
+    }
+
+    .row {
+        flex-direction: column;
+    }
+
+    .col-lg-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    }
+</style>
+
+<!-- Map Begin -->
+<div class="map">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.4184519722567!2d106.78303187451816!3d10.855743457726753!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175276e7ea103df%3A0xb6cf10bb7d719327!2zSFVURUNIIC0gxJDhuqFpIGjhu41jIEPDtG5nIG5naOG7hyBUUC5IQ00gKFRodSBEdWMgQ2FtcHVzKQ!5e0!3m2!1svi!2s!4v1748156598579!5m2!1svi!2s" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+<!-- Map End -->
+<!-- Contact Section Begin -->
+<section class="contact spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 col-md-12">
+                <div class="contact__text">
+                    <div class="section-title">
+                        <span>Thông tin</span>
+                        <h2>Liên hệ với chúng tôi</h2>
+                        <p>Hãy liên hệ với chúng tôi bất cứ khi nào bạn cần hỗ trợ hoặc có thắc mắc!</p>
+                    </div>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fa fa-phone"></i>
+                            <h5>Số điện thoại</h5>
+                            <p><a href="tel:1900996686">1900 996 686</a></p>
+                        </li>
+                        <li>
+                            <i class="fa fa-envelope"></i>
+                            <h5>Email</h5>
+                            <p><a href="mailto:support@example.com">support@example.com</a></p>
+                        </li>
+                        <li>
+                            <i class="fa fa-map-marker"></i>
+                            <h5>Địa chỉ</h5>
+                            <p>HUTECH - Khu Công nghệ TP.HCM, Thủ Đức, TP.HCM</p>
+                        </li>
+                        <li>
+                            <i class="fa fa-clock-o"></i>
+                            <h5>Giờ làm việc</h5>
+                            <p>Thứ 2 - Thứ 6: 8:00 - 17:00</p>
+                        </li>
+                    </ul>
+                    <div class="social-icons">
+                        <a href="#" target="_blank"><i class="fa fa-facebook"></i></a>
+                        <a href="#" target="_blank"><i class="fa fa-twitter"></i></a>
+                        <a href="#" target="_blank"><i class="fa fa-instagram"></i></a>
+                        <a href="#" target="_blank"><i class="fa fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-12">
+                <div class="contact__form">
+                    <h2>Gửi tin nhắn cho chúng tôi</h2>
+                    <form id="contactForm" method="post">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <input type="text" name="EmailToName" placeholder="Họ và tên" required>
+                            </div>
+                            <div class="col-lg-12">
+                                <input type="email" name="EmailToId" placeholder="Email của bạn" required>
+                            </div>
+                            <div class="col-lg-12">
+                                <input type="text" name="EmailSubject" placeholder="Tiêu đề" required>
+                            </div>
+                            <div class="col-lg-12">
+                                <textarea name="EmailBody" placeholder="Nội dung tin nhắn" required></textarea>
+                            </div>
+                            <div class="col-lg-12 text-center">
+                                <button type="submit" class="site-btn">Gửi tin nhắn</button>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="responseMessage" class="mt-3" style="display:none;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Contact Section End -->
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#contactForm').on('submit', function (e) {
+                e.preventDefault();
+
+                var formData = {
+                    EmailToName: $('input[name="EmailToName"]').val(),
+                    EmailToId: $('input[name="EmailToId"]').val(),
+                    EmailSubject: $('input[name="EmailSubject"]').val(),
+                    EmailBody: $('textarea[name="EmailBody"]').val()
+                };
+
+                $.ajax({
+                    url: '/TrangChu/SendMail',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(formData),
+                    success: function (response) {
+                        $('#responseMessage').css('display', 'block');
+                        if (response.status) {
+                            $('#responseMessage').html('<div class="alert alert-success">' + response.message + '</div>');
+                            $('#contactForm')[0].reset();
+                        } else {
+                            $('#responseMessage').html('<div class="alert alert-danger">' + response.message + '</div>');
+                        }
+                        setTimeout(() => {
+                            $('#responseMessage').fadeOut();
+                        }, 5000);
+                    },
+                    error: function () {
+                        $('#responseMessage').css('display', 'block');
+                        $('#responseMessage').html('<div class="alert alert-danger">Đã xảy ra lỗi khi gửi email.</div>');
+                        setTimeout(() => {
+                            $('#responseMessage').fadeOut();
+                        }, 5000);
+                    }
+                });
+            });
+        });
+    </script>
+}
